@@ -3,6 +3,9 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Link from 'next/link'
+import { GetAppNote } from '@/components/get-app-note'
+import { LEGAL_LINKS } from '@/lib/site-info'
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger)
@@ -20,11 +23,7 @@ const footerLinks = {
     { label: 'Instagram', href: 'https://www.instagram.com/enter.astroverse', external: true },
     { label: 'Telegram', href: 'https://t.me/+MvRVE_AG7Iw2NjQx', external: true },
   ],
-  legal: [
-    { label: 'Privacy Policy', href: '#privacy' },
-    { label: 'Terms of Service', href: '#terms' },
-    { label: 'Legal License', href: '#license' },
-  ]
+  legal: LEGAL_LINKS,
 }
 
 export function Footer() {
@@ -188,17 +187,20 @@ export function Footer() {
               </div>
             </div>
 
+            {/* Get the app */}
+            <GetAppNote className="mb-6 md:mb-8" />
+
             {/* Bottom Bar */}
             <div className="flex flex-col md:flex-row justify-between items-center gap-3 pt-6 md:pt-8 border-t border-[#1a1a24]">
               <div className="flex flex-wrap justify-center gap-3 md:gap-4">
                 {footerLinks.legal.map((link, index) => (
                   <span key={link.label} className="flex items-center gap-3 md:gap-4">
-                    <button 
-                      onClick={() => smoothScrollTo(link.href.replace('#', ''))}
+                    <Link
+                      href={link.href}
                       className="hover:text-[#e8e8ec] transition-colors duration-300 cursor-pointer text-base md:text-xs"
                     >
                       {link.label}
-                    </button>
+                    </Link>
                     {index < footerLinks.legal.length - 1 && (
                       <span className="hidden md:inline text-[#2a2a38]">|</span>
                     )}

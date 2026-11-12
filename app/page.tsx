@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { LoadingScreen } from '@/components/LoadingScreen'
 import { GyroToggle } from '@/components/GyroToggle'
 import SimpleGlobe from "@/components/ui/SimpleGlobe"
+import { GetAppNote } from '@/components/get-app-note'
 
 declare global {
   interface Window {
@@ -932,6 +933,8 @@ export default function PanoramaPage() {
   return (
     <>    
       <MobileMenu sections={sections} onNavigate={handleNavigate} />
+
+      <GetAppNote className="fixed top-[88px] left-4 md:top-6 md:left-6 z-40 max-w-[200px] md:max-w-[260px] px-3 py-2 rounded-lg bg-black/50 backdrop-blur-sm border border-[#00d4ff]/20 pointer-events-none select-none" />
       
       <LoadingScreen progress={loadingProgress} isVisible={showLoading} />
       
