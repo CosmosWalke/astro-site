@@ -16,3 +16,6 @@ node_modules
 .DS_Store
 # TypeScript build cache
 *.tsbuildinfo
+
+# Files moved out of public/ because no code references them (kept locally, not deployed)
+unused_public/

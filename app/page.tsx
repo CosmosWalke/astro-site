@@ -343,7 +343,7 @@ export default function PanoramaPage() {
   // Загрузка ресурсов
   const loadResources = async (onProgress: (progress: number) => void) => {
     const img = new Image()
-    img.src = '/images/panorama-bridge.jpg'
+    img.src = '/images/panorama-bridge.webp'
     
     const video = document.createElement('video')
     video.src = '/videos/intro-fly2.webm'
@@ -963,7 +963,7 @@ export default function PanoramaPage() {
         <div id="panorama">
           <div className="location active" id="loc-1">
             <div className="panorama-wrapper">
-              <img src="/images/panorama-bridge.jpg" className="panorama-img" alt="Bridge" />
+              <img src="/images/panorama-bridge.webp" className="panorama-img" alt="Bridge" />
               <div className="layer-interactive">
                 <div className="hotspot" data-percent-x="10.77" data-percent-y="51.80" data-label="COMMUNITY" onClick={() => router.push('/community')}>
                   <div className="hotspot-dot"></div>
