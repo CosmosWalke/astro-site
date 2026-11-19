@@ -180,6 +180,7 @@ const CargoCard = ({ item, index }: { item: CargoItem; index: number }) => {
                 <video
                   ref={videoRef}
                   src={item.video}
+                  preload="none"
                   muted={!isFullscreen}
                   loop
                   playsInline

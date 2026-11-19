@@ -622,10 +622,10 @@ const flavors: VapeFlavor[] = [
 ];
 
 // Функция для получения всех изображений, которые нужно предзагрузить
-const getAllImagesToPreload = (): string[] => {
+const getAllImagesToPreload = (list: typeof flavors = flavors): string[] => {
   const images: string[] = [];
   
-  flavors.forEach(flavor => {
+  list.forEach(flavor => {
     // Фоновые изображения
     images.push(flavor.bgImage);
     images.push(flavor.bgImageMobile);
@@ -748,7 +748,9 @@ export default function VapePage() {
 
   // Предзагрузка всех изображений
   useEffect(() => {
-    const imagesToPreload = getAllImagesToPreload();
+    // Экран загрузки ждёт только первый вкус; остальные догружаются фоном
+    const imagesToPreload = getAllImagesToPreload(flavors.slice(0, 1));
+    let backgroundTimer: ReturnType<typeof setTimeout> | null = null;
     let loadedCount = 0;
     let isMounted = true;
 
@@ -786,12 +788,21 @@ export default function VapePage() {
     const preloadAll = async () => {
       // Загружаем все изображения параллельно
       await Promise.all(imagesToPreload.map(preloadImage));
+      backgroundTimer = setTimeout(() => {
+        if (!isMounted) return;
+        const first = new Set(imagesToPreload);
+        getAllImagesToPreload().filter(src => !first.has(src)).forEach(src => {
+          const img = new Image();
+          img.src = src;
+        });
+      }, 1500);
     };
 
     preloadAll();
 
     return () => {
       isMounted = false;
+      if (backgroundTimer) clearTimeout(backgroundTimer);
     };
   }, []);
 
