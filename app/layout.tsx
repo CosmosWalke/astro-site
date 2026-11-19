@@ -3,6 +3,7 @@ import { Space_Grotesk, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SmoothScrollProvider } from '@/components/SmoothScroll'
 import { ClientWrapper } from '@/components/ClientWrapper'
+import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/seo'
 import './globals.css'
 
 const spaceGrotesk = Space_Grotesk({ 
@@ -17,10 +18,37 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 })
 
+const HOME_TITLE = 'ASTRO | Enter the Astroverse'
+const OG_IMAGE = { url: '/og/default.jpg', width: 1200, height: 630, alt: HOME_TITLE }
+
 export const metadata: Metadata = {
-  title: 'ASTRO | An epic cosmic saga',
-  description: 'Enter the Astroverse - An epic cosmic saga',
-  keywords: ['ASTRO', 'Astroverse', 'Cosmos', 'NFT', 'Web3', 'Dystopian', 'Universe'],
+  metadataBase: new URL(SITE_URL),
+  title: HOME_TITLE,
+  description: DEFAULT_DESCRIPTION,
+  keywords: ['ASTRO', 'Astroverse', 'trading cards', 'sci-fi comic', 'Astro Kit', 'collectible cards'],
+  openGraph: {
+    type: 'website',
+    siteName: SITE_NAME,
+    url: '/',
+    title: HOME_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: HOME_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [OG_IMAGE.url],
+  },
+}
+
+const ORGANIZATION_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'ASTRO',
+  url: SITE_URL,
+  logo: `${SITE_URL}/image/logo1.png`,
+  sameAs: ['https://www.instagram.com/enter.astroverse'],
 }
 
 export const viewport: Viewport = {
@@ -42,6 +70,10 @@ export default function RootLayout({
             {children}
           </ClientWrapper>
         </SmoothScrollProvider>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_JSON_LD) }}
+        />
         <Analytics />
       </body>
     </html>
