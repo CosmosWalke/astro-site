@@ -2,7 +2,6 @@
 import { MobileMenu } from "@/components/ui/mobile-menu"
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { LoadingScreen } from '@/components/LoadingScreen'
 import { GyroToggle } from '@/components/GyroToggle'
 import SimpleGlobe from "@/components/ui/SimpleGlobe"
 import { GetAppNote } from '@/components/get-app-note'
@@ -22,10 +21,10 @@ const sections = [
 
 export default function PanoramaPage() {
   const router = useRouter()
-  const [loadingProgress, setLoadingProgress] = useState(0)
-  const [showLoading, setShowLoading] = useState(true)
   const [gyroActive, setGyroActive] = useState(false)
   const [showPanorama, setShowPanorama] = useState(false)
+  // Интро: переживает повторный запуск эффекта (смена isMobile)
+  const introDoneRef = useRef(false)
   const [isMobile, setIsMobile] = useState(false)
   const [isLandscape, setIsLandscape] = useState(false)
   
@@ -340,62 +339,6 @@ export default function PanoramaPage() {
       })
     }
   }
-
-  // Загрузка ресурсов
-  const loadResources = async (onProgress: (progress: number) => void) => {
-    const img = new Image()
-    img.src = '/images/panorama-bridge.webp'
-    
-    const video = document.createElement('video')
-    video.src = '/videos/intro-fly2.webm'
-    
-    let loadedCount = 0
-    const totalCount = 2
-    
-    const updateProgress = () => {
-      loadedCount++
-      onProgress(Math.floor((loadedCount / totalCount) * 100))
-    }
-    
-    await new Promise((resolve) => {
-      if (img.complete) {
-        updateProgress()
-        resolve(true)
-      } else {
-        img.onload = () => { updateProgress(); resolve(true) }
-        img.onerror = () => { updateProgress(); resolve(true) }
-      }
-    })
-    
-    await new Promise((resolve) => {
-      video.addEventListener('canplaythrough', () => {
-        updateProgress()
-        resolve(true)
-      }, { once: true })
-      video.addEventListener('error', () => {
-        updateProgress()
-        resolve(true)
-      }, { once: true })
-      setTimeout(() => {
-        updateProgress()
-        resolve(true)
-      }, 3000)
-    })
-  }
-
-  useEffect(() => {
-    const startLoading = async () => {
-      await loadResources((progress) => {
-        setLoadingProgress(progress)
-      })
-      
-      setTimeout(() => {
-        setShowLoading(false)
-      }, 300)
-    }
-    
-    startLoading()
-  }, [])
 
   useEffect(() => {
     const style = document.createElement('style')
@@ -884,13 +827,48 @@ export default function PanoramaPage() {
       }, 100)
     }
 
-    if (video) {
-      if (video.ended) {
-        showPanoramaAfterVideo()
-      } else {
-        video.addEventListener('ended', showPanoramaAfterVideo)
-        video.play().catch(e => console.log('Video play error:', e))
-      }
+    // Интро: один раз на посетителя, пропуск любым кликом/тапом/клавишей,
+    // страховка на случай, если видео не запустилось.
+    const INTRO_SEEN_KEY = 'astro_intro_seen'
+    const INTRO_START_TIMEOUT = 1500 // мс на старт видео, иначе сразу мостик
+    const INTRO_HARD_CAP = 6000      // мс: интро никогда не держит дольше
+    const introTimers: ReturnType<typeof setTimeout>[] = []
+
+    const finishIntro = (instant = false) => {
+      if (introDoneRef.current) return
+      introDoneRef.current = true
+      introTimers.forEach(clearTimeout)
+      try { localStorage.setItem(INTRO_SEEN_KEY, '1') } catch {}
+      if (video) video.pause()
+      if (instant && introVideoDiv) introVideoDiv.style.display = 'none'
+      showPanoramaAfterVideo()
+    }
+
+    const skipIntro = () => finishIntro()
+    const skipIntroOnKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finishIntro()
+    }
+
+    let introSeen = false
+    try { introSeen = localStorage.getItem(INTRO_SEEN_KEY) === '1' } catch {}
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (introDoneRef.current) {
+      // Эффект перезапустился после интро: просто заново вешаем панораму
+      if (introVideoDiv) introVideoDiv.style.display = 'none'
+      showPanoramaAfterVideo()
+    } else if (!video || introSeen || reducedMotion) {
+      finishIntro(true)
+    } else {
+      video.addEventListener('ended', skipIntro)
+      video.addEventListener('error', skipIntro)
+      introVideoDiv?.addEventListener('click', skipIntro)
+      window.addEventListener('keydown', skipIntroOnKey)
+      introTimers.push(setTimeout(() => {
+        if (video.currentTime === 0) finishIntro()
+      }, INTRO_START_TIMEOUT))
+      introTimers.push(setTimeout(skipIntro, INTRO_HARD_CAP))
+      video.play().catch(skipIntro)
     }
 
     const handleResize = () => {
@@ -909,6 +887,13 @@ export default function PanoramaPage() {
       document.body.style.margin = ''
       document.body.style.padding = ''
       window.removeEventListener('resize', handleResize)
+      introTimers.forEach(clearTimeout)
+      window.removeEventListener('keydown', skipIntroOnKey)
+      introVideoDiv?.removeEventListener('click', skipIntro)
+      if (video) {
+        video.removeEventListener('ended', skipIntro)
+        video.removeEventListener('error', skipIntro)
+      }
       document.removeEventListener('mousedown', handleMouseDown)
       document.removeEventListener('mousemove', handleDragMove)
       document.removeEventListener('mouseup', handleDragUp)
@@ -936,7 +921,6 @@ export default function PanoramaPage() {
 
       <GetAppNote className="fixed top-[88px] left-4 md:top-6 md:left-6 z-40 max-w-[200px] md:max-w-[260px] px-3 py-2 rounded-lg bg-black/50 backdrop-blur-sm border border-[#00d4ff]/20 pointer-events-none select-none" />
       
-      <LoadingScreen progress={loadingProgress} isVisible={showLoading} />
       
       <div className="edge-zone left" id="edge-left"><div className="edge-arrow">◀</div></div>
       <div className="edge-zone right" id="edge-right"><div className="edge-arrow">▶</div></div>
@@ -1031,16 +1015,39 @@ export default function PanoramaPage() {
         zIndex: 1000, 
         backgroundColor: '#000',
         transition: 'opacity 0.5s',
-        opacity: 1
+        opacity: 1,
+        cursor: 'pointer'
       }}>
-        <video 
-          muted 
-          playsInline 
+        <video
+          muted
+          playsInline
+          preload="auto"
           id="intro-video-player"
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         >
-          <source src="/videos/intro-fly2.webm" type="video/webm" />
+          <source src="/videos/intro-short.webm" type="video/webm" />
+          <source src="/videos/intro-short.mp4" type="video/mp4" />
         </video>
+        <button
+          type="button"
+          aria-label="Skip intro"
+          style={{
+            position: 'absolute',
+            right: '24px',
+            bottom: 'calc(24px + env(safe-area-inset-bottom, 0px))',
+            padding: '12px 20px',
+            background: 'rgba(0, 0, 0, 0.55)',
+            border: '1px solid rgba(0, 212, 255, 0.6)',
+            borderRadius: '4px',
+            color: '#00d4ff',
+            fontFamily: 'var(--font-mono), monospace',
+            fontSize: '13px',
+            letterSpacing: '0.2em',
+            cursor: 'pointer'
+          }}
+        >
+          SKIP ▸▸
+        </button>
       </div>
 
       {isMobile && (
