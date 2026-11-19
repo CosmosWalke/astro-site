@@ -4,6 +4,7 @@
 import React, { useState, useEffect, useCallback, useRef, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { MobileMenu } from "@/components/ui/mobile-menu"
 import { ArrowLeft, Search, Sparkles, Zap, Globe, User, Rocket, Star, X, ChevronDown } from 'lucide-react';
 
 // --- ТИПЫ ДАННЫХ ---
@@ -477,6 +478,7 @@ function CardsPageContent() {
 
   return (
     <main className="bg-black text-white min-h-screen">
+      <MobileMenu />
       {/* Hero Section */}
       <div className="relative h-[40vh] md:h-[50vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">

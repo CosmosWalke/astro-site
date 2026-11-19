@@ -3,6 +3,7 @@
 
 import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
+import { MobileMenu } from "@/components/ui/mobile-menu"
 
 const socialLinks = [
   { name: 'INSTAGRAM', url: 'https://www.instagram.com/enter.astroverse', username: '@enter.astroverse', color: '#E4405F' },
@@ -20,6 +21,7 @@ export default function CommunityPage() {
 
   return (
     <main className="min-h-screen bg-[#050508]">
+      <MobileMenu />
       {/* Кнопка Back */}
       <button
         onClick={goBack}

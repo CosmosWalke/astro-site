@@ -5,17 +5,30 @@ import { Menu, X } from 'lucide-react'
 import { gsap } from 'gsap'
 import { TextScramble } from "@/components/ui/text-scramble"
 
-interface MobileMenuProps {
-  sections: Array<{ 
-    label: string; 
-    href: string; 
-    id: string;
-    isPage?: boolean;
-  }>
-  onNavigate: (sectionId: string, isPage?: boolean, href?: string) => void
+interface MenuSection {
+  label: string
+  href: string
+  id: string
+  isPage?: boolean
+  external?: boolean
 }
 
-export function MobileMenu({ sections, onNavigate }: MobileMenuProps) {
+// Единое меню сайта: одно и то же на главной и внутренних страницах
+export const SITE_MENU: MenuSection[] = [
+  { label: 'PRODUCTS', href: '/cargobay', id: 'products', isPage: true },
+  { label: 'CARDS', href: '/cards', id: 'cards', isPage: true },
+  { label: 'COMIC', href: 'https://heyzine.com/flip-book/d2e1bcc5d9.html#page/1', id: 'comic', external: true },
+  { label: 'ABOUT', href: '/about', id: 'about', isPage: true },
+  { label: 'COMMUNITY', href: '/community', id: 'community', isPage: true },
+]
+
+interface MobileMenuProps {
+  sections?: MenuSection[]
+  // Тёмная подложка под меню: нужна на страницах с контентом, на мостике не нужна
+  backdrop?: boolean
+}
+
+export function MobileMenu({ sections = SITE_MENU, backdrop = true }: MobileMenuProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState<string>(sections[0]?.id || '')
@@ -126,22 +139,6 @@ export function MobileMenu({ sections, onNavigate }: MobileMenuProps) {
     }
   }, [])
 
-  // Функция навигации
-  const handleNavigate = (sectionId: string, isPage?: boolean, href?: string) => {
-    if (isPage && href) {
-      // Для страниц типа ABOUT и CARGO BAY
-      window.location.href = href
-      // или если используете Next.js router:
-      // router.push(href)
-    } else {
-      // Для обычных секций на странице
-      const element = document.getElementById(sectionId)
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' })
-      }
-    }
-  }
-
   // Процентное позиционирование текста относительно фонового изображения
   const textPosition = isMobile
     ? { left: '22%', top: '15%' }
@@ -194,10 +191,10 @@ export function MobileMenu({ sections, onNavigate }: MobileMenuProps) {
       {isMenuOpen && (
         <div 
           ref={menuRef}
-          className="fixed inset-0 z-40"
+          className="fixed inset-0 z-[45]"
           style={{
             backgroundImage: backgroundLoaded ? `url(${backgroundImageUrl})` : 'none',
-            backgroundColor: !backgroundLoaded ? '#000' : 'transparent',
+            backgroundColor: !backgroundLoaded ? '#000' : backdrop ? 'rgba(5, 5, 8, 0.94)' : 'transparent',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             backgroundRepeat: 'no-repeat',
@@ -218,22 +215,26 @@ export function MobileMenu({ sections, onNavigate }: MobileMenuProps) {
               transition: 'opacity 0.3s ease-in-out',
             }}
           >
-            <nav className={`flex flex-col items-start ${isMobile ? 'gap-0' : 'gap-2'}`}>
+            <nav className="flex flex-col items-start gap-0">
               {sections.map((section, index) => {
                 return (
                   <a
                     key={section.label}
                     href={section.href}
-                    onClick={(e) => {
-                      e.preventDefault()
-                      onNavigate(section.id)
+                    {...(section.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    onClick={() => setIsMenuOpen(false)}
+                    className={`menu-item group relative px-8 cursor-pointer ${isScrolling ? 'pointer-events-none opacity-50' : ''}`}
+                    style={{
+                      cursor: `url('/images/handarrow.png') 0 0, pointer`,
+                      // пять пунктов должны помещаться в рамку на любом экране
+                      padding: '1.1vh 2rem',
+                      fontSize: isMobile ? 'clamp(1.75rem, 5.2vh, 3rem)' : 'clamp(1.75rem, 7vh, 4.5rem)',
+                      lineHeight: 1.1,
                     }}
-                    className={`menu-item group relative py-4 px-8 cursor-pointer ${isScrolling ? 'pointer-events-none opacity-50' : ''}`}
-                    style={{ cursor: `url('/images/handarrow.png') 0 0, pointer` }}
                   >
                     <TextScramble 
                       text={section.label.toUpperCase()} 
-                      className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-wide text-black group-hover:text-[#00d4ff] transition-colors duration-300"
+                      className="font-bold tracking-wide text-black group-hover:text-[#00d4ff] transition-colors duration-300"
                     />
                     
                     {/* Цифры только на ПК */}
@@ -251,7 +252,7 @@ export function MobileMenu({ sections, onNavigate }: MobileMenuProps) {
             <div 
               className={`${isMobile ? 'flex flex-col items-start gap-3' : 'flex flex-wrap justify-start gap-6'} text-sm text-[#6b6b7b]`}
               style={{ 
-                marginTop: isMobile ? '0px' : '40px',
+                marginTop: isMobile ? '1.5vh' : '3vh',
                 left: isMobile ? '10%' : '-50%',
                 position: 'relative'
               }}
@@ -285,14 +286,14 @@ export function MobileMenu({ sections, onNavigate }: MobileMenuProps) {
 
             {/* Нижний колонтитул - только на ПК */}
             {!isMobile && (
-              <div className="flex flex-col md:flex-row justify-start items-start gap-4 text-xs font-mono text-[#6b6b7b] mt-16">
+              <div className="flex flex-col md:flex-row justify-start items-start gap-4 text-xs font-mono text-[#6b6b7b] mt-[3vh]">
                 <div className="flex items-center gap-4">
                   <span>hello@astroverse.com</span>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span>PRIVACY POLICY</span>
+                  <a href="/privacy" className="hover:text-[#00d4ff] transition-colors duration-300">PRIVACY POLICY</a>
                   <span>|</span>
-                  <span>TERMS OF SERVICE</span>
+                  <a href="/terms" className="hover:text-[#00d4ff] transition-colors duration-300">TERMS OF SERVICE</a>
                 </div>
               </div>
             )}

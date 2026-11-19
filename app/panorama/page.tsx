@@ -693,13 +693,7 @@ export default function PanoramaPage() {
                 <div className="hotspot" data-percent-x="50.09" data-percent-y="43.09" data-label="ABOUT" onClick={() => router.push('/')}>
                   <div className="hotspot-dot"></div>
                 </div>
-                <div className="hotspot" data-percent-x="26.34" data-percent-y="58.00" data-label="LIFT" onClick={() => console.log('LIFT')}>
-                  <div className="hotspot-dot"></div>
-                </div>
                 <div className="hotspot" data-percent-x="77.58" data-percent-y="58.43" data-label="CARGO BAY" onClick={() => window.openSection?.('cargo')}>
-                  <div className="hotspot-dot"></div>
-                </div>
-                <div className="hotspot" data-percent-x="91.79" data-percent-y="54.95" data-label="JOIN THE CLUB" onClick={() => console.log('JOIN THE CLUB')}>
                   <div className="hotspot-dot"></div>
                 </div>
               </div>

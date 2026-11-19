@@ -12,13 +12,6 @@ declare global {
   }
 }
 
-const sections = [
-  { label: 'ABOUT', href: '/about', id: 'about', isPage: true },
-  { label: 'COMMUNITY', href: '/community', id: 'community', isPage: true },
-  { label: 'ASTRO CLUB', href: '#astro-club', id: 'astro-club', isPage: false },
-  { label: 'CARGO BAY', href: '/cargobay', id: 'cargobay', isPage: true },
-]
-
 export default function PanoramaPage() {
   const router = useRouter()
   const [gyroActive, setGyroActive] = useState(false)
@@ -908,16 +901,9 @@ export default function PanoramaPage() {
     }
   }, [isMobile])
 
-  const handleNavigate = (sectionId: string) => {
-    const section = sections.find(s => s.id === sectionId)
-    if (section?.isPage && section.href) {
-      window.location.href = section.href
-    }
-  }
-
   return (
     <>    
-      <MobileMenu sections={sections} onNavigate={handleNavigate} />
+      <MobileMenu backdrop={false} />
 
       <GetAppNote className="fixed top-[88px] left-4 md:top-6 md:left-6 z-40 max-w-[200px] md:max-w-[260px] px-3 py-2 rounded-lg bg-black/50 backdrop-blur-sm border border-[#00d4ff]/20 pointer-events-none select-none" />
       
@@ -985,20 +971,8 @@ export default function PanoramaPage() {
                   </div>
                 </div>
 
-                <div className="hotspot" data-percent-x="26.34" data-percent-y="58.00" data-label="LIFT" onClick={() => console.log('LIFT')}>
-                  <div className="hotspot-dot"></div>
-                </div>
-
                 <div className="hotspot" data-percent-x="77.58" data-percent-y="58.43" data-label="CARGO BAY" onClick={() => router.push('/cargobay')}>
                   <div className="hotspot-dot"></div>
-                </div>
-
-                <div className="hotspot" data-percent-x="91.79" data-percent-y="54.95" data-label="JOIN THE CLUB" onClick={() => console.log('JOIN THE CLUB')}>
-                  <div className="hotspot-dot"></div>
-                  <div className="hotspot-label" style={{ textAlign: 'center' }}>
-                    <div style={{ lineHeight: '1' }}>JOIN</div>
-                    <div style={{ lineHeight: '1' }}>THE CLUB</div>
-                  </div>
                 </div>
               </div>
             </div>

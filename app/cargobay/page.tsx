@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Play, Maximize, X } from 'lucide-react';
 import Link from 'next/link';
+import { MobileMenu } from "@/components/ui/mobile-menu"
 
 interface CargoItem {
   id: string;
@@ -284,6 +285,7 @@ export default function CargoBayPage() {
 
   return (
     <main className="min-h-screen bg-[#050508]">
+      <MobileMenu />
       <button
         onClick={goToHome}
         className="fixed top-6 left-6 z-50 flex items-center gap-2 px-4 py-2 bg-black/50 backdrop-blur-md rounded-full border border-white/20 hover:border-white/40 transition-all duration-300 group"
