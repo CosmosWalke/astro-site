@@ -3,6 +3,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { ProductCta } from '@/components/product-cta';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, X } from 'lucide-react';
@@ -948,6 +949,8 @@ export default function VapePage() {
           </button>
         </div>
       </div>
+
+      <ProductCta />
     </div>
   );
 

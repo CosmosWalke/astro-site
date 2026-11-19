@@ -21,7 +21,6 @@ const footerLinks = {
   ],
   community: [
     { label: 'Instagram', href: 'https://www.instagram.com/enter.astroverse', external: true },
-    { label: 'Telegram', href: 'https://t.me/+MvRVE_AG7Iw2NjQx', external: true },
   ],
   legal: LEGAL_LINKS,
 }
