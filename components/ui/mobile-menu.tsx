@@ -141,8 +141,8 @@ export function MobileMenu({ sections = SITE_MENU, backdrop = true }: MobileMenu
 
   // Процентное позиционирование текста относительно фонового изображения
   const textPosition = isMobile
-    ? { left: '22%', top: '15%' }
-    : { left: '35%', top: '10%' }
+    ? { left: '22%', top: 'max(19%, 156px)' } // ниже кнопки закрытия
+    : { left: '35%', top: '16%' }
 
   // Получаем URL фона
   const backgroundImageUrl = `/image/${isMobile ? 'menu-mobile.webp' : 'menu.webp'}`
@@ -228,7 +228,7 @@ export function MobileMenu({ sections = SITE_MENU, backdrop = true }: MobileMenu
                       cursor: `url('/images/handarrow.png') 0 0, pointer`,
                       // пять пунктов должны помещаться в рамку на любом экране
                       padding: '1.1vh 2rem',
-                      fontSize: isMobile ? 'clamp(1.75rem, 5.2vh, 3rem)' : 'clamp(1.75rem, 7vh, 4.5rem)',
+                      fontSize: isMobile ? 'clamp(1.75rem, 5.2vh, 3rem)' : 'clamp(1.5rem, 5.6vh, 3.75rem)',
                       lineHeight: 1.1,
                     }}
                   >
