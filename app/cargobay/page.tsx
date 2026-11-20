@@ -133,6 +133,27 @@ const CargoCard = ({ item, index }: { item: CargoItem; index: number }) => {
     };
   }, []);
 
+  // На телефоне наведения нет: видео само играет, пока карточка в кадре
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container || !isClient) return;
+    if (!window.matchMedia('(hover: none)').matches && window.innerWidth >= 1024) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (document.fullscreenElement) return;
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+          startVideo();
+        } else {
+          stopVideo();
+        }
+      },
+      { threshold: [0, 0.6] }
+    );
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [isClient]);
+
   const isEven = index % 2 === 0;
 
   return (
@@ -294,7 +315,7 @@ export default function CargoBayPage() {
         <span className="text-sm font-medium text-white/90 group-hover:text-white">Back to Bridge</span>
       </button>
 
-      <div className="relative h-[40vh] md:h-[50vh] flex items-center justify-center overflow-hidden">
+      <div className="relative pt-24 pb-4 md:py-0 md:h-[50vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <div className="absolute inset-0 bg-gradient-to-b from-[#00d4ff]/20 via-[#050508] to-[#050508]" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(0,212,255,0.15)_0%,transparent_70%)]" />
@@ -317,14 +338,14 @@ export default function CargoBayPage() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-24">
-        <div className="text-center mb-12">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-24">
+        <div className="text-center mb-6 md:mb-12">
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">Featured Products</h2>
           <p className="text-[#6b6b7b] text-sm max-w-2xl mx-auto">
-            {!isMounted ? 'Loading...' : (isDesktop ? 'Hover over any video to see it in action' : 'Tap the play button to watch')}
+            {!isMounted ? 'Loading...' : (isDesktop ? 'Hover over any video to see it in action' : 'Videos play as you scroll')}
           </p>
         </div>
-        <div className="flex flex-col gap-20 md:gap-28">
+        <div className="flex flex-col gap-14 md:gap-28">
           {cargoItems.map((item, index) => (
             <CargoCard key={item.id} item={item} index={index} />
           ))}
