@@ -351,16 +351,6 @@ export default function CargoBayPage() {
           ))}
         </div>
       </div>
-
-      <div className="max-w-7xl mx-auto px-4 md:px-8 py-12">
-        <div className="text-center">
-          <h3 className="text-xl font-bold text-white mb-2">Astro Cargo Bay</h3>
-          <p className="text-[#6b6b7b] text-sm max-w-2xl mx-auto">
-            All products are carefully inspected and packed before shipping. 
-            Each item comes with a warranty and tracking number.
-          </p>
-        </div>
-      </div>
     </main>
   );
 }
