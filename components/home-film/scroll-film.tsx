@@ -276,7 +276,15 @@ export function ScrollFilm({ onPhaseChange }: { onPhaseChange?: (phase: FilmPhas
 
         <div ref={setBeat(0)} className="film-beat absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
           <p className="mb-4 font-mono text-[11px] tracking-[0.45em] text-[#f4c56a] md:text-xs">ENTER THE ASTROVERSE</p>
-          <h1 className="film-display text-[22vw] leading-[0.85] text-white md:text-[13vw]">ASTRO</h1>
+          <h1 className="m-0">
+            <span className="sr-only">ASTRO</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/astro-logo-white.png"
+              alt=""
+              className="mx-auto w-[72vw] max-w-[620px] drop-shadow-[0_4px_30px_rgba(0,0,0,0.6)] md:w-[38vw]"
+            />
+          </h1>
           <p className="mt-5 max-w-xs text-sm text-white/75 md:max-w-md md:text-base">
             Cards, a comic saga and the Astro Kit lineup. One universe.
           </p>

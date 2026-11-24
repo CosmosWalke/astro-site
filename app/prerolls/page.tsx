@@ -62,7 +62,7 @@ interface PrerollFlavor {
 
 const featuresData: Record<string, FeatureInfo> = {
   preroll: {
-    title: 'Quad Infuse Dark Matter Preroll',
+    title: 'Quad Infused Dark Matter Preroll',
     description: 'Experience a supernova of flavor and potency, featuring a perfect fusion of premium flower strains.',
     featuresList: [
       '6x0.75g (4.5g total)',
@@ -135,26 +135,6 @@ const flavors: PrerollFlavor[] = [
     },
     fruits: [
       { 
-        src: '/prerolls/solar-flare/fruit1.webp', 
-        sizeMobile: 140, 
-        sizeDesktop: 280,
-        leftMobile: '20%', 
-        leftDesktop: '25%',
-        topMobile: '18%', 
-        topDesktop: '08%',
-        delay: 0 
-      },
-      { 
-        src: '/prerolls/solar-flare/fruit2.webp', 
-        sizeMobile: 95, 
-        sizeDesktop: 130,
-        leftMobile: '68%', 
-        leftDesktop: '70%',
-        topMobile: '25%', 
-        topDesktop: '35%',
-        delay: 1.2 
-      },
-      { 
         src: '/prerolls/solar-flare/fruit3.webp', 
         sizeMobile: 165, 
         sizeDesktop: 200,
@@ -165,36 +145,19 @@ const flavors: PrerollFlavor[] = [
         delay: 0.6, 
         rotate: -18 
       },
-      { 
-        src: '/prerolls/solar-flare/fruit4.webp', 
-        sizeMobile: 85, 
-        sizeDesktop: 250,
-        leftMobile: '72%', 
-        leftDesktop: '67%',
-        topMobile: '70%', 
-        topDesktop: '70%',
-        delay: 2.1 
-      },
     ],
+    // Сорта прероллов: docs/12_Product_Catalog.md (брошюра ASTRO, Premium Strains). Описаний в брошюре нет, поэтому их нет и здесь.
     flavorsList: [
-      {
-        name: 'Watermelon',
-        type: 'Hybrid',
-        description: 'Sweet and juicy watermelon flavor with a refreshing finish.',
-        fullDescription: 'Watermelon is a deliciously sweet and fruity Hybrid strain that delivers the nostalgic taste of fresh-cut watermelon on a summer day. The flavor profile features ripe melon notes with subtle candy-like sweetness and a hint of tropical fruit. Effects are uplifting and relaxing, providing a balanced experience that soothes the body while keeping the mind clear and focused. Perfect for daytime relaxation or social gatherings where you want to feel good without being overwhelmed.'
-      },
-      {
-        name: 'Fruit Punch',
-        type: 'Sativa',
-        description: 'An explosive blend of tropical fruits with an energizing punch.',
-        fullDescription: 'Fruit Punch is an invigorating Sativa-dominant strain that delivers a vibrant explosion of mixed tropical flavors. The taste profile features sweet pineapple, tangy orange, juicy mango, and hints of passionfruit, creating a complex and refreshing experience. Effects are energetic and uplifting, promoting creativity, focus, and social energy. Ideal for morning sessions, creative projects, or any time you need a burst of motivation and good vibes.'
-      },
-      {
-        name: 'Blue Raspberry',
-        type: 'Indica',
-        description: 'Sweet and tart blue raspberry candy flavor with deeply relaxing effects.',
-        fullDescription: 'Blue Raspberry is a deliciously nostalgic Indica-dominant strain that captures the sweet and tart essence of classic blue raspberry candy. The flavor profile features bold blueberry and raspberry notes with a hint of candy-like sweetness on the exhale. Effects are deeply relaxing and soothing, melting away stress and tension while promoting a sense of calm and tranquility. Perfect for evening use when you want to unwind, relax, and enjoy a flavorful journey.'
-      }
+      { name: 'Higashi Sakura Mochi', type: 'Hybrid', description: '' },
+      { name: 'Jet Fuel Gelato', type: 'Hybrid', description: '' },
+      { name: 'White Runtz Rainbow', type: 'Hybrid', description: '' },
+      { name: 'Zkittlez Explosion', type: 'Hybrid', description: '' },
+      { name: 'Motorbreath', type: 'Indica', description: '' },
+      { name: 'GMO Cookies', type: 'Indica', description: '' },
+      { name: 'Strawberry Shortcake Kush', type: 'Indica', description: '' },
+      { name: 'Honey Bunz', type: 'Sativa', description: '' },
+      { name: 'Sour Diesel Spacecut', type: 'Sativa', description: '' },
+      { name: 'Tropicana Citrus Punch', type: 'Sativa', description: '' },
     ],
   },
 ];
@@ -471,7 +434,7 @@ export default function PrerollsPage() {
             onClick={() => setSelectedFeature('preroll')}
             className="w-full text-left group cursor-pointer"
           >
-            <p className="font-semibold text-[#00d4ff] text-base md:text-xl group-hover:text-[#00d4ff]/80 transition-colors">Quad Infuse Dark Matter Preroll</p>
+            <p className="font-semibold text-[#00d4ff] text-base md:text-xl group-hover:text-[#00d4ff]/80 transition-colors">Quad Infused Dark Matter Preroll</p>
             <p className="text-sm md:text-base leading-relaxed text-gray-300">6x0.75g (4.5g total)</p>
           </button>
           <button
@@ -531,25 +494,25 @@ export default function PrerollsPage() {
 
     return (
       <div className="space-y-4">
-        <h3 className="text-2xl md:text-3xl font-bold text-white mb-4 md:mb-5 text-center md:text-left">
-          Available Flavors
+        <h3 className="text-xl md:text-2xl font-bold text-white mb-3 text-center md:text-left">
+          Preroll Strains
         </h3>
-        <div className="space-y-3 md:space-y-4">
+        <div className="space-y-1.5">
           {activeFlavor.flavorsList.map((flavor, idx) => (
-            <div key={idx} className="border-b border-white/10 pb-3">
+            <div key={idx} className="border-b border-white/10 pb-1.5">
               <div
-                className="flex justify-between items-center cursor-pointer group"
-                onClick={() => toggleFlavor(flavor.name)}
+                className={`flex justify-between items-center group ${flavor.description ? 'cursor-pointer' : ''}`}
+                onClick={() => flavor.description && toggleFlavor(flavor.name)}
               >
-                <div>
-                  <p className={`font-semibold text-sm md:text-base transition-colors ${
-                    expandedFlavor === flavor.name ? 'text-[#00d4ff]' : 'text-white group-hover:text-[#00d4ff]'
+                <div className="flex w-full items-baseline justify-between gap-3">
+                  <p className={`font-semibold text-sm transition-colors ${
+                    expandedFlavor === flavor.name ? 'text-[#00d4ff]' : 'text-white'
                   }`}>
                     {flavor.name}
                   </p>
-                  <p className="text-xs text-[#00d4ff] opacity-80">{flavor.type}</p>
+                  <p className="shrink-0 text-xs text-[#00d4ff] opacity-80">{flavor.type}</p>
                 </div>
-                <motion.svg 
+                {flavor.description && <motion.svg 
                   className={`w-4 h-4 transition-colors ${
                     expandedFlavor === flavor.name ? 'text-[#00d4ff]' : 'text-white/50 group-hover:text-[#00d4ff]'
                   }`} 
@@ -560,7 +523,7 @@ export default function PrerollsPage() {
                   transition={{ duration: 0.3 }}
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </motion.svg>
+                </motion.svg>}
               </div>
               
               <AnimatePresence>
@@ -582,6 +545,10 @@ export default function PrerollsPage() {
               </AnimatePresence>
             </div>
           ))}
+        </div>
+        <div className="pt-2">
+          <p className="font-semibold text-sm md:text-base text-white">Rosin Gummies</p>
+          <p className="text-xs md:text-sm text-gray-300">Watermelon · Fruit Punch · Blue Raspberry</p>
         </div>
       </div>
     );
@@ -622,7 +589,7 @@ export default function PrerollsPage() {
 
             {/* Flavors для десктопа (справа) */}
             {!isMobile && (
-              <div className="absolute right-8 top-1/2 -translate-y-1/2 z-[15] max-w-[400px] w-[360px] bg-black/60 backdrop-blur-md rounded-2xl p-6 border border-white/20 pointer-events-auto max-h-[85vh] overflow-y-auto custom-scrollbar">
+              <div className="absolute right-8 top-[190px] z-[35] max-w-[400px] w-[360px] bg-black/60 backdrop-blur-md rounded-2xl p-6 border border-white/20 pointer-events-auto max-h-[calc(100vh-210px)] overflow-y-auto custom-scrollbar">
                 <FlavorsListContent />
               </div>
             )}
@@ -797,7 +764,7 @@ export default function PrerollsPage() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              <span className="text-sm font-medium text-white">Flavors</span>
+              <span className="text-sm font-medium text-white">Strains</span>
             </motion.button>
           </div>
         )}

@@ -21,8 +21,6 @@ const HOUSES = [
   { id: 'ophus', name: 'Ophus', craft: 'Ice Water Hash', color: '#7fd4ff' },
 ]
 
-const display = { fontFamily: "'CCUltimatum', 'Space Grotesk', sans-serif", fontWeight: 900 } as const
-
 export default function NextHome() {
   const [phase, setPhase] = useState<FilmPhase>('dark')
 
@@ -37,14 +35,16 @@ export default function NextHome() {
       <header
         className={`fixed inset-x-0 top-0 z-40 flex items-center gap-6 px-5 py-5 transition-colors duration-500 md:px-10 text-white ${phase === 'after' ? 'bg-[#050508]/85 backdrop-blur-md' : ''}`}
       >
-        <Link href="/next" className="text-2xl tracking-wide" style={display} aria-label="ASTRO home">
-          ASTRO
+        <Link href="/next" aria-label="ASTRO home" className="block shrink-0">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/astro-wordmark-white.png" alt="ASTRO" className="h-4 w-auto md:h-5" />
         </Link>
         <a
           href="#products"
           className="rounded-full border border-current/40 px-4 py-2 font-mono text-[11px] tracking-[0.2em] transition-colors hover:bg-white hover:text-black"
         >
-          SKIP TO PRODUCTS
+          <span className="md:hidden">PRODUCTS</span>
+          <span className="hidden md:inline">SKIP TO PRODUCTS</span>
         </a>
       </header>
       <MobileMenu />
@@ -138,7 +138,8 @@ export default function NextHome() {
 
       <footer className="border-t border-white/10 px-5 py-10 md:px-10">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 text-sm text-white/55 md:flex-row md:items-center">
-          <span className="text-xl text-white" style={display}>ASTRO</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/astro-logo-white.png" alt="ASTRO" loading="lazy" className="h-14 w-auto" />
           <nav className="flex flex-wrap gap-x-6 gap-y-2">
             <a href="https://www.instagram.com/enter.astroverse" target="_blank" rel="noopener noreferrer" className="hover:text-white">Instagram</a>
             <Link href="/about" className="hover:text-white">About</Link>

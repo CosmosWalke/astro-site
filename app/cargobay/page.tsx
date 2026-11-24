@@ -36,7 +36,7 @@ const cargoItems: CargoItem[] = [
   {
     id: 'PREROLL-003',
     name: 'ASTRO PREROLLS',
-    description: 'Quad Infuse Dark Matter Preroll Experience a supernova of flavor and potency, featuring a perfect fusion of premium flower strains. Each preroll is handcrafted for consistent burn and maximum enjoyment.',
+    description: 'Quad Infused Dark Matter Preroll Experience a supernova of flavor and potency, featuring a perfect fusion of premium flower strains. Each preroll is handcrafted for consistent burn and maximum enjoyment.',
     image: '/image/prerolls.webp',
     video: '/video/prerolls.webm',
     slug: '/prerolls'

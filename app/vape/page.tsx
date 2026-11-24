@@ -185,10 +185,10 @@ const flavors: VapeFlavor[] = [
         fullDescription: 'Dark Matter Diesel is a potent Sativa-dominant strain that launches you into a focused, creative orbit. Its complex terpene profile features gassy diesel undertones complemented by hints of dark berries and spice. Users report an immediate cerebral rush followed by sustained energy and mental clarity—perfect for daytime adventures and creative exploration.'
       },
       {
-        name: 'Marsmallow Kush',
+        name: 'Marshmallow Kush',
         type: 'Indica',
         description: 'Sweet and creamy marshmallow clouds with earthy kush undertones.',
-        fullDescription: 'Marsmallow Kush delivers a smooth, relaxing body high that melts away stress. This Indica-dominant hybrid combines sweet, creamy notes of vanilla and toasted sugar with classic earthy kush undertones. Ideal for evening unwinding, it soothes muscles and calms the mind without heavy sedation.'
+        fullDescription: 'Marshmallow Kush delivers a smooth, relaxing body high that melts away stress. This Indica-dominant hybrid combines sweet, creamy notes of vanilla and toasted sugar with classic earthy kush undertones. Ideal for evening unwinding, it soothes muscles and calms the mind without heavy sedation.'
       },
       {
         name: 'Lunar Lemonade',
@@ -250,16 +250,6 @@ const flavors: VapeFlavor[] = [
         delay: 0 
       },
       { 
-        src: '/vapes/green-apple/fruit2.webp', 
-        sizeMobile: 100, 
-        sizeDesktop: 130,
-        leftMobile: '77%', 
-        leftDesktop: '77%',
-        topMobile: '28%', 
-        topDesktop: '28%',
-        delay: 1.3 
-      },
-      { 
         src: '/vapes/green-apple/fruit3.webp', 
         sizeMobile: 165, 
         sizeDesktop: 200,
@@ -289,10 +279,10 @@ const flavors: VapeFlavor[] = [
         fullDescription: 'Stardust Sour combines nostalgic sour green apple candy flavor with a cosmic energy boost. Features tart Granny Smith apple notes with hints of citrus and sugar. Effects are immediate and uplifting—expect heightened focus, creative flow, and a burst of euphoric energy.'
       },
       {
-        name: 'Sacuramochi',
+        name: 'Sacura Mochi',
         type: 'Hybrid',
         description: 'Sweet cherry blossom and soft mochi rice cake, perfectly balanced.',
-        fullDescription: 'Sacuramochi offers a beautifully balanced Hybrid experience. Features delicate cherry blossom notes combined with sweet, subtle taste of soft mochi rice cake. Effects are evenly split between cerebral uplift and physical relaxation.'
+        fullDescription: 'Sacura Mochi offers a beautifully balanced Hybrid experience. Features delicate cherry blossom notes combined with sweet, subtle taste of soft mochi rice cake. Effects are evenly split between cerebral uplift and physical relaxation.'
       },
       {
         name: 'Supernova Citrus Burst',
@@ -344,26 +334,6 @@ const flavors: VapeFlavor[] = [
     },
     fruits: [
       { 
-        src: '/vapes/passion-fruit/fruit1.webp', 
-        sizeMobile: 130, 
-        sizeDesktop: 170,
-        leftMobile: '12%', 
-        leftDesktop: '12%',
-        topMobile: '18%', 
-        topDesktop: '18%',
-        delay: 0 
-      },
-      { 
-        src: '/vapes/passion-fruit/fruit2.webp', 
-        sizeMobile: 105, 
-        sizeDesktop: 135,
-        leftMobile: '80%', 
-        leftDesktop: '80%',
-        topMobile: '30%', 
-        topDesktop: '30%',
-        delay: 1.1 
-      },
-      { 
         src: '/vapes/passion-fruit/fruit3.webp', 
         sizeMobile: 165, 
         sizeDesktop: 200,
@@ -373,16 +343,6 @@ const flavors: VapeFlavor[] = [
         topDesktop: '65%',
         delay: 0.7, 
         rotate: -18 
-      },
-      { 
-        src: '/vapes/passion-fruit/fruit4.webp', 
-        sizeMobile: 88, 
-        sizeDesktop: 115,
-        leftMobile: '70%', 
-        leftDesktop: '70%',
-        topMobile: '73%', 
-        topDesktop: '73%',
-        delay: 2.2 
       },
     ],
     flavorsList: [
@@ -448,26 +408,6 @@ const flavors: VapeFlavor[] = [
     },
     fruits: [
       { 
-        src: '/vapes/dragon-fruit/fruit1.webp', 
-        sizeMobile: 135, 
-        sizeDesktop: 175,
-        leftMobile: '18%', 
-        leftDesktop: '18%',
-        topMobile: '22%', 
-        topDesktop: '22%',
-        delay: 0 
-      },
-      { 
-        src: '/vapes/dragon-fruit/fruit2.webp', 
-        sizeMobile: 95, 
-        sizeDesktop: 125,
-        leftMobile: '75%', 
-        leftDesktop: '75%',
-        topMobile: '25%', 
-        topDesktop: '25%',
-        delay: 1.4 
-      },
-      { 
         src: '/vapes/dragon-fruit/fruit3.webp', 
         sizeMobile: 165, 
         sizeDesktop: 200,
@@ -477,16 +417,6 @@ const flavors: VapeFlavor[] = [
         topDesktop: '65%',
         delay: 0.9, 
         rotate: -18 
-      },
-      { 
-        src: '/vapes/dragon-fruit/fruit4.webp', 
-        sizeMobile: 85, 
-        sizeDesktop: 110,
-        leftMobile: '72%', 
-        leftDesktop: '72%',
-        topMobile: '68%', 
-        topDesktop: '68%',
-        delay: 2 
       },
     ],
     flavorsList: [
@@ -552,26 +482,6 @@ const flavors: VapeFlavor[] = [
     },
     fruits: [
       { 
-        src: '/vapes/strawberry/fruit1.webp', 
-        sizeMobile: 130, 
-        sizeDesktop: 170,
-        leftMobile: '13%', 
-        leftDesktop: '13%',
-        topMobile: '19%', 
-        topDesktop: '19%',
-        delay: 0 
-      },
-      { 
-        src: '/vapes/strawberry/fruit2.webp', 
-        sizeMobile: 98, 
-        sizeDesktop: 130,
-        leftMobile: '77%', 
-        leftDesktop: '77%',
-        topMobile: '27%', 
-        topDesktop: '27%',
-        delay: 1.2 
-      },
-      { 
         src: '/vapes/strawberry/fruit3.webp', 
         sizeMobile: 165, 
         sizeDesktop: 200,
@@ -581,16 +491,6 @@ const flavors: VapeFlavor[] = [
         topDesktop: '65%',
         delay: 0.6, 
         rotate: -18 
-      },
-      { 
-        src: '/vapes/strawberry/fruit4.webp', 
-        sizeMobile: 82, 
-        sizeDesktop: 110,
-        leftMobile: '71%', 
-        leftDesktop: '71%',
-        topMobile: '73%', 
-        topDesktop: '73%',
-        delay: 2.3 
       },
     ],
     flavorsList: [

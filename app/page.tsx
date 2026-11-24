@@ -338,7 +338,7 @@ export default function PanoramaPage() {
     style.textContent = `
       @font-face {
         font-family: 'CCUltimatum';
-        src: url('/fonts/ccultimatum.woff2') format('woff2');
+        src: url('/fonts/CCUltimatum-Bold.ttf') format('truetype');
         font-weight: normal;
         font-style: normal;
         font-display: swap;

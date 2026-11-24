@@ -296,7 +296,7 @@ export function Header() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00d4ff] opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00d4ff]" />
                 </span>
-                <span className="text-xs font-mono text-[#6b6b7b]">
+                <span className="text-xs font-mono text-[#6b6b7b]" suppressHydrationWarning>
                   {keeperCount.toLocaleString()} Keepers Live
                 </span>
               </div>
