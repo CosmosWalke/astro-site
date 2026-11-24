@@ -35,7 +35,7 @@ export default function NextHome() {
       `}</style>
 
       <header
-        className={`fixed inset-x-0 top-0 z-40 flex items-center gap-6 px-5 py-5 transition-colors duration-500 md:px-10 ${phase === 'light' ? 'text-black' : 'text-white'} ${phase === 'after' ? 'bg-[#050508]/85 backdrop-blur-md' : ''}`}
+        className={`fixed inset-x-0 top-0 z-40 flex items-center gap-6 px-5 py-5 transition-colors duration-500 md:px-10 text-white ${phase === 'after' ? 'bg-[#050508]/85 backdrop-blur-md' : ''}`}
       >
         <Link href="/next" className="text-2xl tracking-wide" style={display} aria-label="ASTRO home">
           ASTRO
@@ -51,12 +51,11 @@ export default function NextHome() {
 
       <ScrollFilm onPhaseChange={setPhase} />
 
-      {/* Посадка: фильм заканчивается белой вспышкой, страница из неё темнеет */}
-      <section className="relative z-10 -mt-px bg-gradient-to-b from-white via-[#d9cdf5] to-[#050508] px-6 pb-40 pt-24 text-center text-black md:pt-32">
-        <p className="mb-4 font-mono text-[11px] tracking-[0.4em] text-[#5b3fc4]">FROM THE VOID</p>
-        <h2 className="film-display mx-auto max-w-[12ch] text-5xl leading-[0.92] md:text-8xl">Now it fits in your hand.</h2>
-        <p className="mx-auto mt-6 max-w-md text-base text-black/70 md:text-lg">
-          Every Astro product carries a piece of the story. Pick yours.
+      {/* После фильма: короткая подводка и сразу продукты */}
+      <section className="relative z-10 bg-[#050508] px-6 pb-12 pt-16 text-center md:pt-24">
+        <p className="mb-3 font-mono text-[11px] tracking-[0.4em] text-[#f4c56a]">PICK YOURS</p>
+        <p className="mx-auto max-w-md text-base text-white/70 md:text-lg">
+          Every Astro product carries a piece of the story.
         </p>
       </section>
 
