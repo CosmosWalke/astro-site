@@ -17,6 +17,7 @@ interface MenuSection {
 export const SITE_MENU: MenuSection[] = [
   { label: 'PRODUCTS', href: '/cargobay', id: 'products', isPage: true },
   { label: 'CARDS', href: '/cards', id: 'cards', isPage: true },
+  { label: 'WAR MAP', href: '/warmap', id: 'warmap', isPage: true },
   { label: 'COMIC', href: 'https://heyzine.com/flip-book/d2e1bcc5d9.html#page/1', id: 'comic', external: true },
   { label: 'ABOUT', href: '/about', id: 'about', isPage: true },
   { label: 'COMMUNITY', href: '/community', id: 'community', isPage: true },
@@ -226,9 +227,9 @@ export function MobileMenu({ sections = SITE_MENU, backdrop = true }: MobileMenu
                     className={`menu-item group relative px-8 cursor-pointer ${isScrolling ? 'pointer-events-none opacity-50' : ''}`}
                     style={{
                       cursor: `url('/images/handarrow.png') 0 0, pointer`,
-                      // пять пунктов должны помещаться в рамку на любом экране
-                      padding: '1.1vh 2rem',
-                      fontSize: isMobile ? 'clamp(1.75rem, 5.2vh, 3rem)' : 'clamp(1.5rem, 5.6vh, 3.75rem)',
+                      // шесть пунктов должны помещаться в рамку на любом экране
+                      padding: isMobile ? '0.8vh 2rem' : '1.1vh 2rem',
+                      fontSize: isMobile ? 'clamp(1.6rem, 4.6vh, 2.75rem)' : 'clamp(1.5rem, 5.6vh, 3.75rem)',
                       lineHeight: 1.1,
                     }}
                   >
