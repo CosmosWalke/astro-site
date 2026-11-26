@@ -5,6 +5,8 @@ import React, { useState, useEffect, useCallback, useRef, Suspense } from 'react
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { MobileMenu } from "@/components/ui/mobile-menu"
+import Link from "next/link"
+import { SectionLinks, WAR_MAP_TILE } from "@/components/section-links"
 import { ArrowLeft, Search, Sparkles, Zap, Globe, User, Rocket, Star, X, ChevronDown } from 'lucide-react';
 
 // --- ТИПЫ ДАННЫХ ---
@@ -502,6 +504,22 @@ function CardsPageContent() {
             <p className="text-white/70 max-w-2xl mx-auto text-sm md:text-base">
               Collect legendary cards featuring your favorite characters, ships, and worlds from the Astro universe.
             </p>
+            {/* Переходы видны сразу: низ страницы далеко, под всей коллекцией */}
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/warmap"
+                className="rounded-full bg-[#00d4ff] px-5 py-2.5 text-sm font-bold tracking-wide text-black transition-colors duration-300 hover:bg-white"
+              >
+                Open the War Map
+              </Link>
+              <Link
+                href="/cargobay"
+                className="rounded-full border border-white/40 px-5 py-2.5 text-sm font-bold tracking-wide text-white transition-colors duration-300 hover:border-[#00d4ff] hover:text-[#00d4ff]"
+              >
+                See the products
+              </Link>
+            </div>
+            <p className="mt-3 text-xs text-white/50">Your cards fight on the War Map. Every ASTRO product carries a card.</p>
           </motion.div>
         </div>
       </div>
@@ -646,6 +664,21 @@ function CardsPageContent() {
           </div>
         </div>
       </div>
+
+      {/* Куда дальше: карта войны и продукты */}
+      <SectionLinks tiles={[WAR_MAP_TILE]} kicker="YOUR CARDS FIGHT ON THE WAR MAP">
+        <div className="mt-8 flex flex-col items-center justify-center gap-4 text-center md:flex-row">
+          <p className="text-sm text-white/70">Every ASTRO product carries a card.</p>
+          <Link
+            href="/cargobay"
+            className="rounded-full border border-white/40 px-5 py-2.5 text-sm font-bold tracking-wide text-white transition-colors duration-300 hover:border-[#00d4ff] hover:text-[#00d4ff]"
+          >
+            See the products
+          </Link>
+        </div>
+      </SectionLinks>
+      {/* место под кнопку Back, чтобы она не лежала на блоке */}
+      <div className="h-16" aria-hidden="true" />
 
       {/* Modal */}
       <AnimatePresence>

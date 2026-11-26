@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, Play, Maximize, X } from 'lucide-react';
 import Link from 'next/link';
 import { MobileMenu } from "@/components/ui/mobile-menu"
+import { SectionLinks, CARDS_TILE, WAR_MAP_TILE } from "@/components/section-links"
 
 interface CargoItem {
   id: string;
@@ -351,6 +352,9 @@ export default function CargoBayPage() {
           ))}
         </div>
       </div>
+
+      {/* Куда дальше: карты и карта войны */}
+      <SectionLinks tiles={[CARDS_TILE, WAR_MAP_TILE]} />
     </main>
   );
 }

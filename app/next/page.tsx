@@ -112,13 +112,21 @@ export default function NextHome() {
       </section>
 
       <section className="px-5 pb-24 md:px-10">
-        <div className="mx-auto grid max-w-7xl gap-5 md:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl gap-5 md:grid-cols-3">
           <Link href="/cards" className="group relative block overflow-hidden rounded-3xl border border-white/10">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/image/cards-hero.webp" alt="ASTRO trading cards" loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
             <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/20 to-transparent p-7">
               <h3 className="film-display text-3xl md:text-4xl">The Cards</h3>
               <p className="mt-2 text-sm text-white/70">Heroes, ships and worlds. Edition I.</p>
+            </div>
+          </Link>
+          <Link href="/warmap" className="group relative block overflow-hidden rounded-3xl border border-white/10">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/warmap/tile.webp" alt="The ASTRO War Map" loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/20 to-transparent p-7">
+              <h3 className="film-display text-3xl md:text-4xl">The War Map</h3>
+              <p className="mt-2 text-sm text-white/70">Five Houses, one planet.</p>
             </div>
           </Link>
           <a
