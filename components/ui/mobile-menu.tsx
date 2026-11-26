@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 import { gsap } from 'gsap'
 import { TextScramble } from "@/components/ui/text-scramble"
@@ -23,13 +24,59 @@ export const SITE_MENU: MenuSection[] = [
   { label: 'COMMUNITY', href: '/community', id: 'community', isPage: true },
 ]
 
+const PRODUCT_PAGES = ['/vape', '/prerolls', '/flowers']
+
+// Вкладки разделов для компьютера: видны сразу, без клика. На телефоне их заменяет кнопка меню.
+// floating: плавает по центру сверху поверх страницы; inline: встаёт в строку готовой шапки.
+export function SiteTabs({ variant = 'floating', className = '' }: { variant?: 'floating' | 'inline'; className?: string }) {
+  const pathname = usePathname()
+  const shell =
+    variant === 'floating'
+      ? 'fixed left-1/2 top-6 z-50 -translate-x-1/2 rounded-full border border-white/15 bg-black/55 px-2 backdrop-blur-md'
+      : ''
+  return (
+    <nav aria-label="Site sections" className={`hidden lg:flex items-center gap-1 ${shell} ${className}`}>
+      {SITE_MENU.map((item) => {
+        const isActive =
+          !item.external &&
+          (pathname === item.href ||
+            pathname?.startsWith(item.href + '/') ||
+            // страницы продуктов относятся к разделу PRODUCTS
+            (item.id === 'products' && PRODUCT_PAGES.includes(pathname || '')))
+        return (
+          <a
+            key={item.id}
+            href={item.href}
+            {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            aria-current={isActive ? 'page' : undefined}
+            className={`group relative whitespace-nowrap px-4 py-2.5 font-mono text-[11px] tracking-[0.22em] transition-colors duration-300 ${
+              isActive ? 'text-[#00d4ff]' : 'text-white/75 hover:text-white'
+            }`}
+          >
+            {item.label}
+            <span
+              className={`absolute bottom-1 left-1/2 h-px -translate-x-1/2 bg-[#00d4ff] transition-all duration-300 ${
+                isActive ? 'w-[calc(100%-2rem)]' : 'w-0 group-hover:w-[calc(100%-2rem)]'
+              }`}
+            />
+          </a>
+        )
+      })}
+    </nav>
+  )
+}
+
 interface MobileMenuProps {
   sections?: MenuSection[]
+  // Вкладки наверху на компьютере (на вступлении новой главной выключаются до конца фильма)
+  tabs?: boolean
+  // Поправка положения вкладок под шапку конкретной страницы
+  tabsClassName?: string
   // Тёмная подложка под меню: нужна на страницах с контентом, на мостике не нужна
   backdrop?: boolean
 }
 
-export function MobileMenu({ sections = SITE_MENU, backdrop = true }: MobileMenuProps) {
+export function MobileMenu({ sections = SITE_MENU, backdrop = true, tabs = true, tabsClassName }: MobileMenuProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState<string>(sections[0]?.id || '')
@@ -150,10 +197,12 @@ export function MobileMenu({ sections = SITE_MENU, backdrop = true }: MobileMenu
 
   return (
     <>
-      {/* Кнопка меню */}
+      {tabs && <SiteTabs className={tabsClassName} />}
+
+      {/* Кнопка меню: на компьютере её заменяют вкладки */}
       <button
         onClick={() => setIsMenuOpen(!isMenuOpen)}
-        className="fixed z-50 transition-transform duration-300 hover:scale-105 active:scale-95"
+        className="fixed z-50 transition-transform duration-300 hover:scale-105 active:scale-95 lg:hidden"
         aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
         style={
           isMenuOpen

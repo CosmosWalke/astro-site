@@ -4,6 +4,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { ProductCta } from '@/components/product-cta';
+import { SiteTabs } from '@/components/ui/mobile-menu';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, X } from 'lucide-react';
@@ -1098,6 +1099,8 @@ export default function VapePage() {
         <AnimatePresence>
           {selectedFeature && <FeatureModal />}
         </AnimatePresence>
+
+        <SiteTabs className="md:top-12" />
 
         {/* Кнопка назад */}
         <motion.button

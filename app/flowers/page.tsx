@@ -4,6 +4,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { ProductCta } from '@/components/product-cta';
+import { SiteTabs } from '@/components/ui/mobile-menu';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, X, ChevronDown } from 'lucide-react';
@@ -1412,6 +1413,7 @@ export default function FlowersPage() {
         </AnimatePresence>
 
         {/* Back button */}
+        <SiteTabs className="md:top-12" />
         <motion.button
           onClick={() => router.back()}
           className="fixed top-8 left-4 md:top-12 md:left-8 z-50 flex items-center gap-2 px-4 py-2 md:px-5 md:py-2.5 bg-black/30 backdrop-blur-md rounded-full border border-white/20 hover:border-white/40 transition-all duration-300 group"

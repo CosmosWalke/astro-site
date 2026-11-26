@@ -47,7 +47,8 @@ export default function NextHome() {
           <span className="hidden md:inline">SKIP TO PRODUCTS</span>
         </a>
       </header>
-      <MobileMenu />
+      {/* вкладки появляются после фильма, чтобы не лежать поверх него */}
+      <MobileMenu tabs={phase === 'after'} tabsClassName="!top-[17px]" />
 
       <ScrollFilm onPhaseChange={setPhase} />
 

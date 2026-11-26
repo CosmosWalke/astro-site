@@ -6,6 +6,7 @@ import { Menu, X } from 'lucide-react'
 import { TextScramble } from "@/components/ui/text-scramble"
 import { BackToShipButton } from "@/components/ui/back-to-ship-button";
 import AstraButton from "@/components/ui/astra-button";
+import { SiteTabs } from "@/components/ui/mobile-menu";
 
 const navItems = [
   { label: 'Universe', href: '#universe' },
@@ -259,39 +260,11 @@ export function Header() {
               }}
             />
 
-            <nav className="hidden lg:flex items-center gap-1">
-              {navItems.map((item, index) => {
-                const sectionId = item.href.replace('#', '')
-                const isActive = activeSection === sectionId
-                
-                return (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    onClick={(e) => {
-                      e.preventDefault()
-                      smoothScrollTo(sectionId)
-                    }}
-                    className={`group relative px-6 py-2 text-sm font-medium transition-colors duration-300 ${
-                      isActive 
-                        ? 'text-[#00d4ff]' 
-                        : 'text-[#6b6b7b] hover:text-[#e8e8ec]'
-                    } ${isScrolling ? 'pointer-events-none opacity-50' : ''}`}
-                  >
-                    <span className="relative z-10">{item.label}</span>
-                    <span className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-px bg-[#00d4ff] transition-all duration-300 ${
-                      isActive ? 'w-full' : 'w-0 group-hover:w-full'
-                    }`} />
-                    <span className="absolute -top-1 -right-1 text-[10px] font-mono text-[#00d4ff] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      0{index + 1}
-                    </span>
-                  </a>
-                )
-              })}
-            </nav>
+            {/* на компьютере: общие вкладки сайта, как на всех страницах */}
+            <SiteTabs variant="inline" />
 
             <div className="flex items-center gap-4">
-              <div className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-[#1a1a24]/50 border border-[#2a2a38]">
+              <div className="hidden md:flex lg:hidden xl:flex items-center gap-2 px-3 py-1.5 bg-[#1a1a24]/50 border border-[#2a2a38]">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00d4ff] opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00d4ff]" />
