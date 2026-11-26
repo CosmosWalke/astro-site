@@ -168,8 +168,11 @@ const cardsData: Card[] = [
 // --- КОМПОНЕНТ КАРТОЧКИ С 3D ПЕРЕВОРОТОМ ---
 const FlipCard = ({ card, onCardClick }: { card: Card; onCardClick: (card: Card) => void }) => {
   const [isFlipped, setIsFlipped] = useState(false);
+  // оборот весит около 350 КБ: грузим его, когда карту тронули, а не у всех карт сразу
+  const [backWanted, setBackWanted] = useState(false);
 
   const handleCardClick = () => {
+    setBackWanted(true);
     setIsFlipped(!isFlipped);
   };
 
@@ -203,6 +206,8 @@ const FlipCard = ({ card, onCardClick }: { card: Card; onCardClick: (card: Card)
     <div 
       className="relative w-full cursor-pointer group perspective-1000"
       onClick={handleCardClick}
+      onPointerEnter={() => setBackWanted(true)}
+      onTouchStart={() => setBackWanted(true)}
     >
       <div className={`relative transition-all duration-500 transform-3d preserve-3d ${isFlipped ? 'rotate-y-180' : ''}`}>
         
@@ -222,6 +227,8 @@ const FlipCard = ({ card, onCardClick }: { card: Card; onCardClick: (card: Card)
               <img 
                 src={card.img} 
                 alt={card.name}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
             )}
@@ -247,11 +254,14 @@ const FlipCard = ({ card, onCardClick }: { card: Card; onCardClick: (card: Card)
         {/* ОБРАТНАЯ СТОРОНА */}
         <div className={`absolute inset-0 backface-hidden w-full rounded-xl overflow-hidden bg-gradient-to-br from-gray-900 to-black border-2 ${styles.border} rotate-y-180`}>
           <div className="aspect-[3/4] relative">
-            <img 
-              src={card.imgh} 
-              alt={`${card.name} back`}
-              className="w-full h-full object-cover"
-            />
+            {backWanted && (
+              <img 
+                src={card.imgh} 
+                alt={`${card.name} back`}
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
+            )}
             
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
             

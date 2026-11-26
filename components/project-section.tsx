@@ -179,7 +179,8 @@ const CargoCard = ({ item, index }: { item: CargoItem; index: number }) => {
               {isClient && (
                 <video
                   ref={videoRef}
-                  src={item.video}
+                  // на телефоне лёгкая версия ролика (720 по ширине)
+                  src={typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches ? item.video.replace('.webm', '-m.webm') : item.video}
                   preload="none"
                   muted={!isFullscreen}
                   loop

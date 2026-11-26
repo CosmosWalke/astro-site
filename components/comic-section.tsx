@@ -16,12 +16,12 @@ export function ComicSection() {
   const comicUrl = "https://heyzine.com/flip-book/d2e1bcc5d9.html#page/1"
 
   const panels = [
-    { title: 'Page 1: The Void', img: '/image/comi1.png', large: true },
-    { title: 'Page 2: The Awakening', img: '/image/comi2.png', large: true },
-    { title: 'Page 3: The Journey', img: '/image/comi3.png' },
-    { title: 'Page 4: The Battle', img: '/image/comi4.png' },
-    { title: 'Page 5: The Revelation', img: '/image/comi5.png' },
-    { title: 'Page 6: The New Dawn', img: '/image/comi6.png' },
+    { title: 'Page 1: The Void', img: '/image/comi1.webp', large: true },
+    { title: 'Page 2: The Awakening', img: '/image/comi2.webp', large: true },
+    { title: 'Page 3: The Journey', img: '/image/comi3.webp' },
+    { title: 'Page 4: The Battle', img: '/image/comi4.webp' },
+    { title: 'Page 5: The Revelation', img: '/image/comi5.webp' },
+    { title: 'Page 6: The New Dawn', img: '/image/comi6.webp' },
   ]
 
   useEffect(() => {
@@ -247,6 +247,8 @@ export function ComicSection() {
                 
                 <img 
                   src={panel.img} 
+                  loading="lazy"
+                  decoding="async"
                   alt={panel.title}
                   className="w-full h-48 object-cover transition-all duration-300 group-hover:scale-105"
                   style={{ 

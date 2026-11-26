@@ -524,13 +524,14 @@ const flavors: VapeFlavor[] = [
 ];
 
 // Функция для получения всех изображений, которые нужно предзагрузить
-const getAllImagesToPreload = (list: typeof flavors = flavors): string[] => {
+const getAllImagesToPreload = (list: typeof flavors = flavors, mobile?: boolean): string[] => {
   const images: string[] = [];
   
   list.forEach(flavor => {
     // Фоновые изображения
-    images.push(flavor.bgImage);
-    images.push(flavor.bgImageMobile);
+    // фон нужен один: под телефон или под компьютер
+    if (mobile !== true) images.push(flavor.bgImage);
+    if (mobile !== false) images.push(flavor.bgImageMobile);
     // Изображения вейпов
     images.push(flavor.vapeImage);
     // Preroll и Tube
@@ -651,8 +652,11 @@ export default function VapePage() {
   // Предзагрузка всех изображений
   useEffect(() => {
     // Экран загрузки ждёт только первый вкус; остальные догружаются фоном
-    const imagesToPreload = getAllImagesToPreload(flavors.slice(0, 1));
+    const touch = 'ontouchstart' in window || navigator.maxTouchPoints > 1;
+    const mobileDevice = touch && (window.screen.width < 1024 || window.screen.height < 1024);
+    const imagesToPreload = getAllImagesToPreload(flavors.slice(0, 1), mobileDevice);
     let backgroundTimer: ReturnType<typeof setTimeout> | null = null;
+    let removeRestListener: (() => void) | null = null;
     let loadedCount = 0;
     let isMounted = true;
 
@@ -690,14 +694,22 @@ export default function VapePage() {
     const preloadAll = async () => {
       // Загружаем все изображения параллельно
       await Promise.all(imagesToPreload.map(preloadImage));
-      backgroundTimer = setTimeout(() => {
+// остальные сорта: на компьютере через полторы секунды, на телефоне только после первого касания,
+      // чтобы человек, который просто зашёл посмотреть, не качал картинки всех сортов
+      const loadRest = () => {
         if (!isMounted) return;
         const first = new Set(imagesToPreload);
-        getAllImagesToPreload().filter(src => !first.has(src)).forEach(src => {
+        getAllImagesToPreload(flavors, mobileDevice).filter(src => !first.has(src)).forEach(src => {
           const img = new Image();
           img.src = src;
         });
-      }, 1500);
+      };
+      if (mobileDevice) {
+        window.addEventListener('pointerdown', loadRest, { once: true, passive: true });
+        removeRestListener = () => window.removeEventListener('pointerdown', loadRest);
+      } else {
+        backgroundTimer = setTimeout(loadRest, 1500);
+      }
     };
 
     preloadAll();
@@ -705,6 +717,7 @@ export default function VapePage() {
     return () => {
       isMounted = false;
       if (backgroundTimer) clearTimeout(backgroundTimer);
+      if (removeRestListener) removeRestListener();
     };
   }, []);
 

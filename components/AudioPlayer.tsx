@@ -16,7 +16,11 @@ export function AudioPlayer() {
 
   // Создаем аудио элемент один раз при монтировании
   useEffect(() => {
-    audioRef.current = new Audio('/audio/Audio1.mp3')
+    // файл весит 1.4 МБ: качаем его только когда человек включает звук
+    const audio = new Audio()
+    audio.preload = 'none'
+    audio.src = '/audio/Audio1.mp3'
+    audioRef.current = audio
     audioRef.current.loop = true
     audioRef.current.volume = 0.07
     
