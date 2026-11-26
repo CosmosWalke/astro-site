@@ -165,6 +165,12 @@ const cardsData: Card[] = [
   { id: 96, name: "Whispering Ghost", category: "SHIPS", type: "starship", rarity: "legendary", faction: "", power: 92, cost: 87, description: "A stealth vessel of legend.", img: "/cards/ships/LEGENDARY-Whispering Ghost.webp", imgh: "/cards/back/LEGENDARY-Whispering Ghost.webp", vid: "/video/ships/FLFKJ_00001_p87_tpxuh_1758539458.mp4" },
 ];
 
+// В сетке карта показана маленькой: берём копию 540 px по ширине из /cards/thumb, полную оставляем для больших экранов и окна карты.
+// В именах файлов есть пробелы, поэтому для srcSet адрес кодируется.
+const thumbOf = (src: string) => src.replace('/cards/', '/cards/thumb/');
+const gridSrcSet = (src: string, fullWidth: number) => `${encodeURI(thumbOf(src))} 540w, ${encodeURI(src)} ${fullWidth}w`;
+const GRID_SIZES = '(min-width: 768px) 30vw, 45vw';
+
 // --- КОМПОНЕНТ КАРТОЧКИ С 3D ПЕРЕВОРОТОМ ---
 const FlipCard = ({ card, onCardClick }: { card: Card; onCardClick: (card: Card) => void }) => {
   const [isFlipped, setIsFlipped] = useState(false);
@@ -225,7 +231,9 @@ const FlipCard = ({ card, onCardClick }: { card: Card; onCardClick: (card: Card)
               />
             ) : (
               <img 
-                src={card.img} 
+                src={thumbOf(card.img)}
+                srcSet={gridSrcSet(card.img, 647)}
+                sizes={GRID_SIZES}
                 alt={card.name}
                 loading="lazy"
                 decoding="async"
@@ -256,7 +264,9 @@ const FlipCard = ({ card, onCardClick }: { card: Card; onCardClick: (card: Card)
           <div className="aspect-[3/4] relative">
             {backWanted && (
               <img 
-                src={card.imgh} 
+                src={thumbOf(card.imgh)}
+                srcSet={gridSrcSet(card.imgh, 1039)}
+                sizes={GRID_SIZES}
                 alt={`${card.name} back`}
                 decoding="async"
                 className="w-full h-full object-cover"
