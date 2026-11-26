@@ -17,7 +17,6 @@ const footerLinks = {
     { label: 'Map', href: '#world' },       
     { label: 'Cards', href: '#cards' }, 
     { label: 'Comic', href: '#comic' },
-    { label: 'Products', href: '#products' },
   ],
   community: [
     { label: 'Instagram', href: 'https://www.instagram.com/enter.astroverse', external: true },

@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 export const SITE_URL = 'https://www.astrouniverses.com'
 export const SITE_NAME = 'ASTRO'
 export const DEFAULT_DESCRIPTION =
-  'ASTRO is a sci-fi universe: collectible trading cards, a comic saga and the Astro Kit lineup. Step onto the Bridge and explore the Astroverse.'
+  'ASTRO is a sci-fi universe: collectible trading cards, a comic saga and a war between five Houses. Step onto the Bridge and explore the Astroverse.'
 
 interface PageMetaInput {
   title: string

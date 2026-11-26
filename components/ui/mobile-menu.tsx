@@ -16,15 +16,12 @@ interface MenuSection {
 
 // Единое меню сайта: одно и то же на главной и внутренних страницах
 export const SITE_MENU: MenuSection[] = [
-  { label: 'PRODUCTS', href: '/cargobay', id: 'products', isPage: true },
   { label: 'CARDS', href: '/cards', id: 'cards', isPage: true },
   { label: 'WAR MAP', href: '/warmap', id: 'warmap', isPage: true },
   { label: 'COMIC', href: 'https://heyzine.com/flip-book/d2e1bcc5d9.html#page/1', id: 'comic', external: true },
   { label: 'ABOUT', href: '/about', id: 'about', isPage: true },
   { label: 'COMMUNITY', href: '/community', id: 'community', isPage: true },
 ]
-
-const PRODUCT_PAGES = ['/vape', '/prerolls', '/flowers']
 
 // Вкладки разделов для компьютера: видны сразу, без клика. На телефоне их заменяет кнопка меню.
 // floating: плавает по центру сверху поверх страницы; inline: встаёт в строку готовой шапки.
@@ -37,12 +34,7 @@ export function SiteTabs({ variant = 'floating', className = '' }: { variant?: '
   return (
     <nav aria-label="Site sections" className={`hidden lg:flex items-center gap-1 ${shell} ${className}`}>
       {SITE_MENU.map((item) => {
-        const isActive =
-          !item.external &&
-          (pathname === item.href ||
-            pathname?.startsWith(item.href + '/') ||
-            // страницы продуктов относятся к разделу PRODUCTS
-            (item.id === 'products' && PRODUCT_PAGES.includes(pathname || '')))
+        const isActive = !item.external && (pathname === item.href || pathname?.startsWith(item.href + '/'))
         return (
           <a
             key={item.id}

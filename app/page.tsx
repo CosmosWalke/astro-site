@@ -972,7 +972,7 @@ export default function PanoramaPage() {
                   </div>
                 </div>
 
-                <div className="hotspot" data-percent-x="77.58" data-percent-y="58.43" data-label="CARGO BAY" onClick={() => router.push('/cargobay')}>
+                <div className="hotspot" data-percent-x="77.58" data-percent-y="58.43" data-label="WAR MAP" onClick={() => router.push('/warmap')}>
                   <div className="hotspot-dot"></div>
                 </div>
               </div>

@@ -13,7 +13,6 @@ const navItems = [
   { label: 'Map', href: '#world' },
   { label: 'Cards', href: '#cards' }, 
   { label: 'Comic', href: '#comic' },
-  { label: 'Products', href: '#products' },
 ]
 
 export function Header() {

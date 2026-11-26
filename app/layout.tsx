@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: HOME_TITLE,
   description: DEFAULT_DESCRIPTION,
-  keywords: ['ASTRO', 'Astroverse', 'trading cards', 'sci-fi comic', 'Astro Kit', 'collectible cards'],
+  keywords: ['ASTRO', 'Astroverse', 'trading cards', 'sci-fi comic', 'War Map', 'collectible cards'],
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,

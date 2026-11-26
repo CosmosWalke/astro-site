@@ -3,10 +3,6 @@ import { SITE_URL } from '@/lib/seo'
 
 const ROUTES: { path: string; priority: number }[] = [
   { path: '/', priority: 1 },
-  { path: '/cargobay', priority: 0.9 },
-  { path: '/vape', priority: 0.8 },
-  { path: '/flowers', priority: 0.8 },
-  { path: '/prerolls', priority: 0.8 },
   { path: '/cards', priority: 0.8 },
   { path: '/about', priority: 0.7 },
   { path: '/lore', priority: 0.6 },

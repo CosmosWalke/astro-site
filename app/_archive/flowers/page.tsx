@@ -1,4 +1,4 @@
-// app/vape/page.tsx
+// app/flowers/page.tsx
 
 'use client';
 
@@ -7,7 +7,7 @@ import { ProductCta } from '@/components/product-cta';
 import { MobileMenu } from '@/components/ui/mobile-menu';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, X } from 'lucide-react';
+import { ArrowLeft, X, ChevronDown } from 'lucide-react';
 
 interface Fruit {
   src: string;
@@ -19,6 +19,9 @@ interface Fruit {
   topDesktop: string;
   delay: number;
   rotate?: number;
+  yOffset?: number;
+  rotateAmount?: number;
+  duration?: number;
 }
 
 interface ExtraElement {
@@ -36,11 +39,12 @@ interface ExtraElement {
   zIndex?: number;
 }
 
-interface FlavorInfo {
+interface StrainInfo {
   name: string;
   type: string;
+  aroma: string;
+  effects: string[];
   description: string;
-  fullDescription?: string;
 }
 
 interface FeatureInfo {
@@ -49,40 +53,40 @@ interface FeatureInfo {
   featuresList: string[];
 }
 
-interface VapeFlavor {
+interface FlowerFlavor {
   id: string;
   name: string;
   bgImage: string;
   bgImageMobile: string;
-  vapeImage: string;
+  flowerImage: string;
   preroll: ExtraElement;
   tube: ExtraElement;
   fruits: Fruit[];
-  flavorsList: FlavorInfo[];
+  strainInfo: StrainInfo;
 }
 
 const featuresData: Record<string, FeatureInfo> = {
-  vape: {
-    title: '2g Dual Tank Vape',
-    description: 'A stellar blend of two cosmic strains, ready to launch your senses.',
+  flower: {
+    title: 'Premium Indoor Flower',
+    description: 'Experience the pinnacle of cannabis cultivation with our premium indoor flower.',
     featuresList: [
-      '60-Day Cured Live Resin Liquid Diamonds',
-      '3-in-One Dual Chamber Vape',
-      'Inhale activated with LED screen',
-      'Switch between 2 flavors or activate both to get a 3rd flavor',
-      'Display provides puff count and strain indicator',
+      'Hand-trimmed premium buds',
+      '60-Day Cured Live Resin',
+      'Indoor hydroponic grown',
+      'Rich terpene profile',
+      'Lab-tested for potency',
       'Great Taste, Extra Strength',
-      'Rechargeable USB type C'
+      'Glass jar packaging'
     ]
   },
   preroll: {
     title: '.6g Quad-Infused Preroll',
-    description: 'Experience a supernova of flavor and potency, featuring a perfect fusion of the vape\'s twin strains.',
+    description: 'Experience a supernova of flavor and potency, featuring a perfect fusion of premium flower strains.',
     featuresList: [
-      '60-Day Cured Live Resin Liquid Diamonds',
+      'Premium indoor flower',
       'Ice Water Bubble Hash',
       'THCA coated',
-      'Indoor Flower',
+      'Live Resin infused',
       'Natural Terpenes',
       'Great Taste, Extra Strength'
     ]
@@ -100,21 +104,21 @@ const featuresData: Record<string, FeatureInfo> = {
   }
 };
 
-const flavors: VapeFlavor[] = [
+const flavors: FlowerFlavor[] = [
   {
-    id: 'peach',
-    name: 'SOLAR FLARE',
-    bgImage: '/vapes/peach/bg.webp',
-    bgImageMobile: '/vapes/peach/bgmobile.webp',
-    vapeImage: '/vapes/peach/vape.webp',
+    id: 'blue-zlurpee',
+    name: 'BLUE ZLURPEE',
+    bgImage: '/flowers/blue-zlurpee/bg.webp',
+    bgImageMobile: '/flowers/blue-zlurpee/bgmobile.webp',
+    flowerImage: '/flowers/blue-zlurpee/flower.webp',
     preroll: {
-      src: '/vapes/peach/preroll.webp',
-      sizeMobile: 130,
-      sizeDesktop: 180,
+      src: '/flowers/blue-zlurpee/preroll.webp',
+      sizeMobile: 150,
+      sizeDesktop: 200,
       leftMobile: '25%',
-      leftDesktop: '37%',
-      topMobile: '58%',
-      topDesktop: '50%',
+      leftDesktop: '40%',
+      topMobile: '55%',
+      topDesktop: '48%',
       rotate: -30,
       yOffset: -15,
       rotateAmount: -10,
@@ -122,12 +126,12 @@ const flavors: VapeFlavor[] = [
       zIndex: 30,
     },
     tube: {
-      src: '/vapes/peach/tube.webp',
-      sizeMobile: 110,
-      sizeDesktop: 180,
-      leftMobile: '80%',
+      src: '/flowers/blue-zlurpee/tube.webp',
+      sizeMobile: 120,
+      sizeDesktop: 200,
+      leftMobile: '78%',
       leftDesktop: '65%',
-      topMobile: '15%',
+      topMobile: '17%',
       topDesktop: '20%',
       rotate: 8,
       yOffset: -18,
@@ -137,88 +141,69 @@ const flavors: VapeFlavor[] = [
     },
     fruits: [
       { 
-        src: '/vapes/peach/fruit1.webp', 
+        src: '/flowers/blue-zlurpee/fruit1.webp', 
         sizeMobile: 140, 
-        sizeDesktop: 280,
-        leftMobile: '20%', 
+        sizeDesktop: 180,
+        leftMobile: '10%', 
         leftDesktop: '25%',
         topMobile: '18%', 
-        topDesktop: '08%',
+        topDesktop: '18%',
         delay: 0 
       },
       { 
-        src: '/vapes/peach/fruit2.webp', 
+        src: '/flowers/blue-zlurpee/fruit2.webp', 
         sizeMobile: 95, 
         sizeDesktop: 130,
-        leftMobile: '68%', 
-        leftDesktop: '70%',
+        leftMobile: '75%', 
+        leftDesktop: '73%',
         topMobile: '25%', 
-        topDesktop: '35%',
+        topDesktop: '25%',
         delay: 1.2 
       },
       { 
-        src: '/vapes/peach/fruit3.webp', 
-        sizeMobile: 165, 
-        sizeDesktop: 200,
+        src: '/flowers/blue-zlurpee/fruit3.webp', 
+        sizeMobile: 200, 
+        sizeDesktop: 220,
         leftMobile: '50%', 
-        leftDesktop: '65%',
+        leftDesktop: '29%',
         topMobile: '65%', 
-        topDesktop: '65%',
+        topDesktop: '68%',
         delay: 0.6, 
         rotate: -18 
       },
       { 
-        src: '/vapes/peach/fruit4.webp', 
-        sizeMobile: 85, 
-        sizeDesktop: 250,
-        leftMobile: '72%', 
-        leftDesktop: '67%',
-        topMobile: '70%', 
-        topDesktop: '70%',
+        src: '/flowers/blue-zlurpee/fruit4.webp', 
+        sizeMobile: 150, 
+        sizeDesktop: 210,
+        leftMobile: '60%', 
+        leftDesktop: '72%',
+        topMobile: '35%', 
+        topDesktop: '73%',
         delay: 2.1 
       },
     ],
-    flavorsList: [
-      {
-        name: 'Dark Matter Diesel',
-        type: 'Sativa',
-        description: 'A cosmic journey through notes of diesel fuel and dark berries, with a sharp, energizing exhale.',
-        fullDescription: 'Dark Matter Diesel is a potent Sativa-dominant strain that launches you into a focused, creative orbit. Its complex terpene profile features gassy diesel undertones complemented by hints of dark berries and spice. Users report an immediate cerebral rush followed by sustained energy and mental clarity—perfect for daytime adventures and creative exploration.'
-      },
-      {
-        name: 'Marshmallow Kush',
-        type: 'Indica',
-        description: 'Sweet and creamy marshmallow clouds with earthy kush undertones.',
-        fullDescription: 'Marshmallow Kush delivers a smooth, relaxing body high that melts away stress. This Indica-dominant hybrid combines sweet, creamy notes of vanilla and toasted sugar with classic earthy kush undertones. Ideal for evening unwinding, it soothes muscles and calms the mind without heavy sedation.'
-      },
-      {
-        name: 'Lunar Lemonade',
-        type: 'Sativa',
-        description: 'Zesty lemonade bursting with citrus freshness, balanced by a sweet moonlit haze.',
-        fullDescription: 'Lunar Lemonade offers an uplifting, focused experience that brightens even the darkest days. This Sativa features bright citrus notes of fresh-squeezed lemons and tangy orange peel, balanced by a subtle sweet haze on the finish. Perfect for morning sessions or afternoon pick-me-ups.'
-      },
-      {
-        name: 'Galactic GDP',
-        type: 'Indica',
-        description: 'Deep grape and berry notes with a hint of interstellar mystery.',
-        fullDescription: 'Galactic GDP is a heavy-hitting Indica that wraps you in a blanket of interstellar calm. Rich notes of concord grape, blackberry, and plum create a deeply fruity profile. Best enjoyed in the evening as it gently guides you toward restful sleep.'
-      }
-    ],
+    strainInfo: {
+      name: 'Blue Zlurpee',
+      type: 'Hybrid',
+      aroma: 'Sweet blueberry, fruit punch, vanilla',
+      effects: ['Relaxation', 'Euphoria', 'Mood Enhancement'],
+      description: 'Blue Zlurpee is a balanced Hybrid that delivers a nostalgic blueberry candy experience with a frosty, smooth exhale. Its sweet and fruity aroma with hints of vanilla provides a soft and pleasant journey. The effects are perfectly balanced: a gentle cerebral lift paired with full-body relaxation, making it ideal for daytime relaxation or a slow-paced evening.'
+    }
   },
   {
-    id: 'green-apple',
-    name: 'NEBULA GREEN',
-    bgImage: '/vapes/green-apple/bg.webp',
-    bgImageMobile: '/vapes/green-apple/bgmobile.webp',
-    vapeImage: '/vapes/green-apple/vape.webp',
+    id: 'frosted-mochi',
+    name: 'FROSTED MOCHI',
+    bgImage: '/flowers/frosted-mochi/bg.webp',
+    bgImageMobile: '/flowers/frosted-mochi/bgmobile.webp',
+    flowerImage: '/flowers/frosted-mochi/flower.webp',
     preroll: {
-      src: '/vapes/green-apple/preroll.webp',
-      sizeMobile: 130,
-      sizeDesktop: 180,
+      src: '/flowers/frosted-mochi/preroll.webp',
+      sizeMobile: 150,
+      sizeDesktop: 200,
       leftMobile: '25%',
-      leftDesktop: '37%',
-      topMobile: '58%',
-      topDesktop: '50%',
+      leftDesktop: '40%',
+      topMobile: '55%',
+      topDesktop: '48%',
       rotate: -30,
       yOffset: -15,
       rotateAmount: -10,
@@ -226,12 +211,12 @@ const flavors: VapeFlavor[] = [
       zIndex: 30,
     },
     tube: {
-      src: '/vapes/green-apple/tube.webp',
-      sizeMobile: 110,
-      sizeDesktop: 180,
-      leftMobile: '80%',
+      src: '/flowers/frosted-mochi/tube.webp',
+      sizeMobile: 120,
+      sizeDesktop: 200,
+      leftMobile: '78%',
       leftDesktop: '65%',
-      topMobile: '15%',
+      topMobile: '17%',
       topDesktop: '20%',
       rotate: 8,
       yOffset: -18,
@@ -241,78 +226,239 @@ const flavors: VapeFlavor[] = [
     },
     fruits: [
       { 
-        src: '/vapes/green-apple/fruit1.webp', 
-        sizeMobile: 135, 
-        sizeDesktop: 275,
-        leftMobile: '15%', 
+        src: '/flowers/frosted-mochi/fruit1.webp', 
+        sizeMobile: 130, 
+        sizeDesktop: 170,
+        leftMobile: '13%', 
         leftDesktop: '25%',
-        topMobile: '20%', 
-        topDesktop: '10%',
+        topMobile: '19%', 
+        topDesktop: '19%',
         delay: 0 
       },
       { 
-        src: '/vapes/green-apple/fruit3.webp', 
-        sizeMobile: 165, 
-        sizeDesktop: 200,
+        src: '/flowers/frosted-mochi/fruit2.webp', 
+        sizeMobile: 98, 
+        sizeDesktop: 130,
+        leftMobile: '70%', 
+        leftDesktop: '71%',
+        topMobile: '30%', 
+        topDesktop: '27%',
+        delay: 1.2 
+      },
+      { 
+        src: '/flowers/frosted-mochi/fruit3.webp', 
+        sizeMobile: 200, 
+        sizeDesktop: 220,
         leftMobile: '50%', 
-        leftDesktop: '65%',
+        leftDesktop: '29%',
         topMobile: '65%', 
-        topDesktop: '65%',
+        topDesktop: '68%',
+        delay: 0.6, 
+        rotate: -18 
+      },
+      { 
+        src: '/flowers/frosted-mochi/fruit4.webp', 
+        sizeMobile: 150, 
+        sizeDesktop: 210,
+        leftMobile: '60%', 
+        leftDesktop: '72%',
+        topMobile: '35%', 
+        topDesktop: '73%',
+        delay: 2.3 
+      },
+    ],
+    strainInfo: {
+      name: 'Frosted Mochi',
+      type: 'Indica-dominant Hybrid',
+      aroma: 'Creamy dessert, vanilla, sweet dough',
+      effects: ['Deep Relaxation', 'Tranquility', 'Sleepiness'],
+      description: 'Frosted Mochi is an Indica-dominant Hybrid that combines creamy vanilla notes with sweet dough. Its effect gently envelops the body, relieving stress and tension, making it perfect for evening relaxation. This strain brings a state of deep peace and tranquility.'
+    }
+  },
+  {
+    id: 'cartier-cush',
+    name: 'CARTIER CUSH',
+    bgImage: '/flowers/cartier-cush/bg.webp',
+    bgImageMobile: '/flowers/cartier-cush/bgmobile.webp',
+    flowerImage: '/flowers/cartier-cush/flower.webp',
+    preroll: {
+      src: '/flowers/cartier-cush/preroll.webp',
+      sizeMobile: 150,
+      sizeDesktop: 200,
+      leftMobile: '25%',
+      leftDesktop: '40%',
+      topMobile: '55%',
+      topDesktop: '48%',
+      rotate: -30,
+      yOffset: -15,
+      rotateAmount: -10,
+      duration: 6,
+      zIndex: 30,
+    },
+    tube: {
+      src: '/flowers/cartier-cush/tube.webp',
+       sizeMobile: 120,
+      sizeDesktop: 200,
+      leftMobile: '78%',
+      leftDesktop: '65%',
+      topMobile: '17%',
+      topDesktop: '20%',
+      rotate: 8,
+      yOffset: -18,
+      rotateAmount: 6,
+      duration: 6.5,
+      zIndex: 10,
+    },
+    fruits: [
+      { 
+        src: '/flowers/cartier-cush/fruit1.webp', 
+        sizeMobile: 135, 
+        sizeDesktop: 175,
+        leftMobile: '15%', 
+        leftDesktop: '25%',
+        topMobile: '20%', 
+        topDesktop: '20%',
+        delay: 0 
+      },
+      { 
+        src: '/flowers/cartier-cush/fruit2.webp', 
+        sizeMobile: 100, 
+        sizeDesktop: 135,
+        leftMobile: '70%', 
+        leftDesktop: '72%',
+        topMobile: '28%', 
+        topDesktop: '28%',
+        delay: 1.3 
+      },
+      { 
+        src: '/flowers/cartier-cush/fruit3.webp', 
+        sizeMobile: 200, 
+        sizeDesktop: 220,
+        leftMobile: '50%', 
+        leftDesktop: '29%',
+        topMobile: '65%', 
+        topDesktop: '68%',
+        delay: 0.6, 
+        rotate: -18 
+      },
+      { 
+        src: '/flowers/cartier-cush/fruit4.webp', 
+        sizeMobile: 160, 
+        sizeDesktop: 220,
+        leftMobile: '60%', 
+        leftDesktop: '72%',
+        topMobile: '35%', 
+        topDesktop: '73%',
+        delay: 2 
+      },
+    ],
+    strainInfo: {
+      name: 'Cartier Cush',
+      type: 'Indica',
+      aroma: 'Earthy kush, sweet citrus, woody notes',
+      effects: ['Full Body Relaxation', 'Stress Relief', 'Calmness'],
+      description: 'Cartier Cush is a premium Indica-dominant strain with a luxurious flavor and effect. Earthy notes of classic kush are complemented by sweet citrus undertones. This strain is known for its ability to completely relax the body and mind, delivering a deep sense of calm and tranquility.'
+    }
+  },
+  {
+    id: 'milkyway-runtz',
+    name: 'MILKYWAY RUNTZ',
+    bgImage: '/flowers/milkyway-runtz/bg.webp',
+    bgImageMobile: '/flowers/milkyway-runtz/bgmobile.webp',
+    flowerImage: '/flowers/milkyway-runtz/flower.webp',
+    preroll: {
+      src: '/flowers/milkyway-runtz/preroll.webp',
+      sizeMobile: 150,
+      sizeDesktop: 200,
+      leftMobile: '25%',
+      leftDesktop: '40%',
+      topMobile: '55%',
+      topDesktop: '48%',
+      rotate: -30,
+      yOffset: -15,
+      rotateAmount: -10,
+      duration: 6,
+      zIndex: 30,
+    },
+    tube: {
+      src: '/flowers/milkyway-runtz/tube.webp',
+      sizeMobile: 120,
+      sizeDesktop: 200,
+      leftMobile: '78%',
+      leftDesktop: '65%',
+      topMobile: '17%',
+      topDesktop: '20%',
+      rotate: 8,
+      yOffset: -18,
+      rotateAmount: 6,
+      duration: 6.5,
+      zIndex: 10,
+    },
+    fruits: [
+      { 
+        src: '/flowers/milkyway-runtz/fruit1.webp', 
+        sizeMobile: 135, 
+        sizeDesktop: 175,
+        leftMobile: '15%', 
+        leftDesktop: '25%',
+        topMobile: '20%', 
+        topDesktop: '20%',
+        delay: 0 
+      },
+      { 
+        src: '/flowers/milkyway-runtz/fruit2.webp', 
+        sizeMobile: 100, 
+        sizeDesktop: 135,
+        leftMobile: '70%', 
+        leftDesktop: '72%',
+        topMobile: '28%', 
+        topDesktop: '28%',
+        delay: 1.3 
+      },
+      { 
+        src: '/flowers/milkyway-runtz/fruit3.webp', 
+        sizeMobile: 200, 
+        sizeDesktop: 220,
+        leftMobile: '50%', 
+        leftDesktop: '29%',
+        topMobile: '65%', 
+        topDesktop: '68%',
         delay: 0.8, 
         rotate: -18 
       },
       { 
-        src: '/vapes/green-apple/fruit4.webp', 
-        sizeMobile: 90, 
-        sizeDesktop: 320,
-        leftMobile: '70%', 
-        leftDesktop: '65%',
-        topMobile: '72%', 
-        topDesktop: '62%',
+        src: '/flowers/milkyway-runtz/fruit4.webp', 
+        sizeMobile: 160, 
+        sizeDesktop: 220,
+        leftMobile: '60%', 
+        leftDesktop: '72%',
+        topMobile: '35%', 
+        topDesktop: '73%',
         delay: 2 
       },
     ],
-    flavorsList: [
-      {
-        name: 'Stardust Sour',
-        type: 'Sativa',
-        description: 'Tangy green apple candy with a cosmic sour punch.',
-        fullDescription: 'Stardust Sour combines nostalgic sour green apple candy flavor with a cosmic energy boost. Features tart Granny Smith apple notes with hints of citrus and sugar. Effects are immediate and uplifting—expect heightened focus, creative flow, and a burst of euphoric energy.'
-      },
-      {
-        name: 'Sacura Mochi',
-        type: 'Hybrid',
-        description: 'Sweet cherry blossom and soft mochi rice cake, perfectly balanced.',
-        fullDescription: 'Sacura Mochi offers a beautifully balanced Hybrid experience. Features delicate cherry blossom notes combined with sweet, subtle taste of soft mochi rice cake. Effects are evenly split between cerebral uplift and physical relaxation.'
-      },
-      {
-        name: 'Supernova Citrus Burst',
-        type: 'Sativa',
-        description: 'Explosive blend of mandarin, lemon, and grapefruit.',
-        fullDescription: 'Supernova Citrus Burst delivers an explosive combination of mandarin orange, fresh lemon, and pink grapefruit. This Sativa-dominant strain delivers immediate energy and mental clarity. The bright, zesty flavors awaken the senses.'
-      },
-      {
-        name: 'Nebula Nectar',
-        type: 'Hybrid',
-        description: 'Honey-sweet nectar with floral undertones, floating through a cloud of balance.',
-        fullDescription: 'Nebula Nectar is a beautifully balanced Hybrid that floats like a cloud. Features sweet honey nectar complemented by delicate floral notes of jasmine and honeysuckle. Effects are smoothly balanced—a gentle cerebral lift paired with full-body relaxation.'
-      }
-    ],
+    strainInfo: {
+      name: 'MilkyWay Runtz',
+      type: 'Hybrid',
+      aroma: 'Tropical fruits, vanilla, gas',
+      effects: ['Euphoria', 'Creativity', 'Relaxation'],
+      description: 'MilkyWay Runtz is a Hybrid derived from Runtz (Zkittlez x Gelato). It features a bright aroma of tropical fruits with hints of vanilla and gas. This strain delivers a balanced effect: mental uplift and creativity combined with pleasant body relaxation.'
+    }
   },
   {
-    id: 'passion-fruit',
-    name: 'GALAXY PURPLE',
-    bgImage: '/vapes/passion-fruit/bg.webp',
-    bgImageMobile: '/vapes/passion-fruit/bgmobile.webp',
-    vapeImage: '/vapes/passion-fruit/vape.webp',
+    id: 'eternal-zlushy',
+    name: 'ETERNAL ZLUSHY',
+    bgImage: '/flowers/eternal-zlushy/bg.webp',
+    bgImageMobile: '/flowers/eternal-zlushy/bgmobile.webp',
+    flowerImage: '/flowers/eternal-zlushy/flower.webp',
     preroll: {
-      src: '/vapes/passion-fruit/preroll.webp',
-      sizeMobile: 130,
-      sizeDesktop: 180,
+      src: '/flowers/eternal-zlushy/preroll.webp',
+      sizeMobile: 150,
+      sizeDesktop: 200,
       leftMobile: '25%',
-      leftDesktop: '37%',
-      topMobile: '58%',
-      topDesktop: '50%',
+      leftDesktop: '40%',
+      topMobile: '55%',
+      topDesktop: '48%',
       rotate: -30,
       yOffset: -15,
       rotateAmount: -10,
@@ -320,12 +466,12 @@ const flavors: VapeFlavor[] = [
       zIndex: 30,
     },
     tube: {
-      src: '/vapes/passion-fruit/tube.webp',
-       sizeMobile: 110,
-      sizeDesktop: 180,
-      leftMobile: '80%',
+      src: '/flowers/eternal-zlushy/tube.webp',
+      sizeMobile: 120,
+      sizeDesktop: 200,
+      leftMobile: '78%',
       leftDesktop: '65%',
-      topMobile: '15%',
+      topMobile: '17%',
       topDesktop: '20%',
       rotate: 8,
       yOffset: -18,
@@ -335,132 +481,69 @@ const flavors: VapeFlavor[] = [
     },
     fruits: [
       { 
-        src: '/vapes/passion-fruit/fruit3.webp', 
-        sizeMobile: 165, 
-        sizeDesktop: 200,
-        leftMobile: '50%', 
-        leftDesktop: '65%',
-        topMobile: '65%', 
-        topDesktop: '65%',
-        delay: 0.7, 
-        rotate: -18 
+        src: '/flowers/eternal-zlushy/fruit1.webp', 
+        sizeMobile: 135, 
+        sizeDesktop: 175,
+        leftMobile: '18%', 
+        leftDesktop: '24%',
+        topMobile: '22%', 
+        topDesktop: '22%',
+        delay: 0 
       },
-    ],
-    flavorsList: [
-      {
-        name: 'Skywalker OG',
-        type: 'Indica',
-        description: 'Earthy pine and citrus with a touch of spice, known for deeply relaxing effects.',
-        fullDescription: 'Skywalker OG is a legendary Indica-dominant strain. Features earthy pine and fresh citrus with subtle spicy kick. Effects are profoundly relaxing—a gentle wave of calm that starts in the head and spreads throughout the body.'
-      },
-      {
-        name: 'Italian Ice',
-        type: 'Hybrid',
-        description: 'Sweet lemon and creamy vanilla dessert notes, perfectly balanced.',
-        fullDescription: 'Italian Ice delivers a perfectly balanced Hybrid experience. Features bright, sweet lemon notes combined with smooth, creamy vanilla. Effects are evenly split—a gentle cerebral euphoria paired with full-body comfort.'
-      },
-      {
-        name: 'Comet Crasher Cookies',
-        type: 'Indica',
-        description: 'Sweet dough and chocolate chip cookie flavor with a cosmic twist.',
-        fullDescription: 'Comet Crasher Cookies is a decadent Indica-dominant strain. Features sweet cookie dough, rich chocolate chips, and a hint of nutty warmth. Effects are deeply relaxing and slightly sedating—ideal for evening use.'
-      },
-      {
-        name: 'Pluto Super Punch',
-        type: 'Hybrid',
-        description: 'Tropical fruit punch explosion with notes of passionfruit, orange, and guava.',
-        fullDescription: 'Pluto Super Punch is an energetic Hybrid delivering tropical fruit explosion. Features sweet passionfruit, tangy orange, and exotic guava. Effects are uplifting and euphoric—a balanced head-and-body high.'
-      }
-    ],
-  },
-  {
-    id: 'dragon-fruit',
-    name: 'NEPTUNE PULSE',
-    bgImage: '/vapes/dragon-fruit/bg.webp',
-    bgImageMobile: '/vapes/dragon-fruit/bgmobile.webp',
-    vapeImage: '/vapes/dragon-fruit/vape.webp',
-    preroll: {
-      src: '/vapes/dragon-fruit/preroll.webp',
-      sizeMobile: 130,
-      sizeDesktop: 180,
-      leftMobile: '25%',
-      leftDesktop: '37%',
-      topMobile: '58%',
-      topDesktop: '50%',
-      rotate: -30,
-      yOffset: -15,
-      rotateAmount: -10,
-      duration: 6,
-      zIndex: 30,
-    },
-    tube: {
-      src: '/vapes/dragon-fruit/tube.webp',
-      sizeMobile: 110,
-      sizeDesktop: 180,
-      leftMobile: '80%',
-      leftDesktop: '65%',
-      topMobile: '15%',
-      topDesktop: '20%',
-      rotate: 8,
-      yOffset: -18,
-      rotateAmount: 6,
-      duration: 6.5,
-      zIndex: 10,
-    },
-    fruits: [
       { 
-        src: '/vapes/dragon-fruit/fruit3.webp', 
-        sizeMobile: 165, 
-        sizeDesktop: 200,
+        src: '/flowers/eternal-zlushy/fruit2.webp', 
+        sizeMobile: 95, 
+        sizeDesktop: 125,
+        leftMobile: '70%', 
+        leftDesktop: '72%',
+        topMobile: '25%', 
+        topDesktop: '25%',
+        delay: 1.4 
+      },
+      { 
+        src: '/flowers/eternal-zlushy/fruit3.webp', 
+        sizeMobile: 200, 
+        sizeDesktop: 220,
         leftMobile: '50%', 
-        leftDesktop: '65%',
+        leftDesktop: '29%',
         topMobile: '65%', 
-        topDesktop: '65%',
+        topDesktop: '68%',
         delay: 0.9, 
         rotate: -18 
       },
+      { 
+        src: '/flowers/eternal-zlushy/fruit4.webp', 
+        sizeMobile: 165, 
+        sizeDesktop: 215,
+        leftMobile: '60%', 
+        leftDesktop: '72%',
+        topMobile: '35%', 
+        topDesktop: '73%',
+        delay: 2 
+      },
     ],
-    flavorsList: [
-      {
-        name: 'Galactic Blue Dream',
-        type: 'Sativa',
-        description: 'Sweet blueberry and floral notes with a hint of interstellar haze.',
-        fullDescription: 'Galactic Blue Dream is a Sativa-dominant strain offering sweet, dreamy escape. Features ripe blueberries, delicate floral notes, and a hint of cosmic haze. Effects are creative and energizing—a clear-headed euphoria.'
-      },
-      {
-        name: 'Alien Gas',
-        type: 'Indica',
-        description: 'Diesel-fueled funk with earthy undertones and a mysterious alien twist.',
-        fullDescription: 'Alien Gas is a potent Indica delivering otherworldly relaxation. Features intense diesel fuel notes with earthy undertones. Effects are deeply sedating—a heavy body load that melts away physical discomfort.'
-      },
-      {
-        name: 'Supernova Strawberry Haze',
-        type: 'Sativa',
-        description: 'Ripe strawberries wrapped in a cosmic citrus haze.',
-        fullDescription: 'Supernova Strawberry Haze explodes with bright, fruity flavor and energetic effects. Features ripe, juicy strawberries wrapped in layers of citrus haze. Effects are intensely energizing—a cerebral rush that sparks creativity.'
-      },
-      {
-        name: 'Orbit Higashi',
-        type: 'Indica',
-        description: 'Sweet incense and exotic spice blend, sending you on a peaceful journey.',
-        fullDescription: 'Orbit Higashi offers a unique Indica experience. Features sweet, sandalwood-like incense notes combined with exotic spices. Effects are deeply calming and meditative—a gentle body high.'
-      }
-    ],
+    strainInfo: {
+      name: 'Eternal Zlushy',
+      type: 'Sativa-dominant Hybrid',
+      aroma: 'Frozen fruits, sweet berries, citrus',
+      effects: ['Energy', 'Mood Enhancement', 'Focus'],
+      description: 'Eternal Zlushy is a Sativa-dominant Hybrid that delivers an explosion of bright fruity flavors and aromas. Its effect is invigorating and mood-enhancing, making it an ideal companion for daytime activities and creative pursuits. The refreshing notes of frozen berries and citrus awaken the senses and promote focus and energy.'
+    }
   },
   {
-    id: 'strawberry',
-    name: 'NEBULA CRIMSON',
-    bgImage: '/vapes/strawberry/bg.webp',
-    bgImageMobile: '/vapes/strawberry/bgmobile.webp',
-    vapeImage: '/vapes/strawberry/vape.webp',
+    id: 'astro-berry-gelato',
+    name: 'ASTRO BERRY GELATO',
+    bgImage: '/flowers/astro-berry-gelato/bg.webp',
+    bgImageMobile: '/flowers/astro-berry-gelato/bgmobile.webp',
+    flowerImage: '/flowers/astro-berry-gelato/flower.webp',
     preroll: {
-      src: '/vapes/strawberry/preroll.webp',
-      sizeMobile: 130,
-      sizeDesktop: 180,
+      src: '/flowers/astro-berry-gelato/preroll.webp',
+      sizeMobile: 150,
+      sizeDesktop: 200,
       leftMobile: '25%',
-      leftDesktop: '37%',
-      topMobile: '58%',
-      topDesktop: '50%',
+      leftDesktop: '40%',
+      topMobile: '55%',
+      topDesktop: '48%',
       rotate: -30,
       yOffset: -15,
       rotateAmount: -10,
@@ -468,12 +551,12 @@ const flavors: VapeFlavor[] = [
       zIndex: 30,
     },
     tube: {
-      src: '/vapes/strawberry/tube.webp',
-       sizeMobile: 110,
-      sizeDesktop: 180,
-      leftMobile: '80%',
+      src: '/flowers/astro-berry-gelato/tube.webp',
+      sizeMobile: 120,
+      sizeDesktop: 200,
+      leftMobile: '78%',
       leftDesktop: '65%',
-      topMobile: '15%',
+      topMobile: '17%',
       topDesktop: '20%',
       rotate: 8,
       yOffset: -18,
@@ -483,43 +566,224 @@ const flavors: VapeFlavor[] = [
     },
     fruits: [
       { 
-        src: '/vapes/strawberry/fruit3.webp', 
-        sizeMobile: 165, 
-        sizeDesktop: 200,
+        src: '/flowers/astro-berry-gelato/fruit1.webp', 
+        sizeMobile: 130, 
+        sizeDesktop: 170,
+        leftMobile: '13%', 
+        leftDesktop: '23%',
+        topMobile: '19%', 
+        topDesktop: '19%',
+        delay: 0 
+      },
+      { 
+        src: '/flowers/astro-berry-gelato/fruit2.webp', 
+        sizeMobile: 98, 
+        sizeDesktop: 130,
+        leftMobile: '70%', 
+        leftDesktop: '73%',
+        topMobile: '27%', 
+        topDesktop: '27%',
+        delay: 1.2 
+      },
+      { 
+        src: '/flowers/astro-berry-gelato/fruit3.webp', 
+        sizeMobile: 200, 
+        sizeDesktop: 220,
         leftMobile: '50%', 
-        leftDesktop: '65%',
+        leftDesktop: '29%',
         topMobile: '65%', 
-        topDesktop: '65%',
+        topDesktop: '68%',
         delay: 0.6, 
         rotate: -18 
       },
+      { 
+        src: '/flowers/astro-berry-gelato/fruit4.webp', 
+        sizeMobile: 162, 
+        sizeDesktop: 210,
+        leftMobile: '60%', 
+        leftDesktop: '72%',
+        topMobile: '35%', 
+        topDesktop: '73%',
+        delay: 2.3 
+      },
     ],
-    flavorsList: [
-      {
-        name: 'Stargazer Sherbet Runtz',
-        type: 'Hybrid',
-        description: 'Creamy sherbet and sweet candy runt flavors, perfectly balanced.',
-        fullDescription: 'Stargazer Sherbet Runtz combines creamy sherbet with sweet candy runt flavors. Effects are balanced, offering both mental uplift and physical comfort. Provides a calming and euphoric high.'
+    strainInfo: {
+      name: 'Astro Berry Gelato',
+      type: 'Hybrid',
+      aroma: 'Mixed berries, creamy gelato, sweet dough',
+      effects: ['Balanced High', 'Relaxation', 'Euphoria'],
+      description: 'Astro Berry Gelato delivers a celestial combination of mixed berries and creamy gelato. This Hybrid offers a perfectly balanced experience: a gentle cerebral lift paired with soothing body effects. The sweet berry notes blend harmoniously with creamy dessert undertones, creating a delicious and memorable flavor profile.'
+    }
+  },
+  {
+    id: 'higashi',
+    name: 'HIGASHI',
+    bgImage: '/flowers/higashi/bg.webp',
+    bgImageMobile: '/flowers/higashi/bgmobile.webp',
+    flowerImage: '/flowers/higashi/flower.webp',
+    preroll: {
+      src: '/flowers/higashi/preroll.webp',
+        sizeMobile: 150,
+      sizeDesktop: 200,
+      leftMobile: '25%',
+      leftDesktop: '40%',
+      topMobile: '55%',
+      topDesktop: '48%',
+      rotate: -30,
+      yOffset: -15,
+      rotateAmount: -10,
+      duration: 6,
+      zIndex: 30,
+    },
+    tube: {
+      src: '/flowers/higashi/tube.webp',
+       sizeMobile: 120,
+      sizeDesktop: 200,
+      leftMobile: '78%',
+      leftDesktop: '65%',
+      topMobile: '17%',
+      topDesktop: '20%',
+      rotate: 8,
+      yOffset: -18,
+      rotateAmount: 6,
+      duration: 6.5,
+      zIndex: 10,
+    },
+    fruits: [
+      { 
+        src: '/flowers/higashi/fruit1.webp', 
+        sizeMobile: 140, 
+        sizeDesktop: 180,
+        leftMobile: '10%', 
+        leftDesktop: '21%',
+        topMobile: '18%', 
+        topDesktop: '18%',
+        delay: 0 
       },
-      {
-        name: 'WatermelonZ Space Blast',
-        type: 'Hybrid',
-        description: 'Juicy watermelon with a cosmic blast of sweet berries.',
-        fullDescription: 'WatermelonZ Space Blast delivers juicy watermelon flavor complemented by sweet berry notes. Offers a fun, uplifting experience that balances cerebral energy with full-body comfort.'
+      { 
+        src: '/flowers/higashi/fruit2.webp', 
+        sizeMobile: 95, 
+        sizeDesktop: 125,
+        leftMobile: '70%', 
+        leftDesktop: '73%',
+        topMobile: '25%', 
+        topDesktop: '25%',
+        delay: 1.2 
       },
-      {
-        name: 'Black Hole Berry',
-        type: 'Hybrid',
-        description: 'Deep, dark mixed berries pulling you into a vortex of sweet and tart bliss.',
-        fullDescription: 'Black Hole Berry draws you into deep, dark berry flavors—blackberry, blueberry, and boysenberry. Offers a perfectly balanced experience: gentle cerebral lift paired with soothing body effects.'
+      { 
+        src: '/flowers/higashi/fruit3.webp', 
+        sizeMobile: 200, 
+        sizeDesktop: 220,
+        leftMobile: '50%', 
+        leftDesktop: '29%',
+        topMobile: '65%', 
+        topDesktop: '68%',
+        delay: 0.6, 
+        rotate: -18 
       },
-      {
-        name: 'Celestial Cotton Candy',
-        type: 'Hybrid',
-        description: 'Fluffy pink and blue cotton candy floating through the cosmos.',
-        fullDescription: 'Celestial Cotton Candy features fluffy pink and blue cotton candy notes with hints of vanilla. Effects are gently euphoric and uplifting, promoting happiness and social engagement.'
-      }
+      { 
+        src: '/flowers/higashi/fruit4.webp', 
+        sizeMobile: 165, 
+        sizeDesktop: 210,
+        leftMobile: '60%', 
+        leftDesktop: '72%',
+        topMobile: '35%', 
+        topDesktop: '73%',
+        delay: 2.1 
+      },
     ],
+    strainInfo: {
+      name: 'Higashi',
+      type: 'Indica',
+      aroma: 'Sweet incense, exotic spices, sandalwood',
+      effects: ['Meditative', 'Deeply Calming', 'Introspective'],
+      description: 'Higashi offers a unique Indica experience inspired by Japanese incense traditions. The flavor profile features sweet, sandalwood-like incense notes combined with exotic spices and a hint of floral sweetness. Effects are deeply calming and meditative—a gentle body high that encourages introspection and peaceful relaxation. Perfect for evening meditation, yoga, or quiet nights.'
+    }
+  },
+  {
+    id: 'cosmic-caviar',
+    name: 'COSMIC CAVIAR',
+    bgImage: '/flowers/cosmic-caviar/bg.webp',
+    bgImageMobile: '/flowers/cosmic-caviar/bgmobile.webp',
+    flowerImage: '/flowers/cosmic-caviar/flower.webp',
+    preroll: {
+      src: '/flowers/cosmic-caviar/preroll.webp',
+      sizeMobile: 150,
+      sizeDesktop: 200,
+      leftMobile: '25%',
+      leftDesktop: '40%',
+      topMobile: '55%',
+      topDesktop: '48%',
+      rotate: -30,
+      yOffset: -15,
+      rotateAmount: -10,
+      duration: 6,
+      zIndex: 30,
+    },
+    tube: {
+      src: '/flowers/cosmic-caviar/tube.webp',
+      sizeMobile: 120,
+      sizeDesktop: 200,
+      leftMobile: '78%',
+      leftDesktop: '65%',
+      topMobile: '17%',
+      topDesktop: '20%',
+      rotate: 8,
+      yOffset: -18,
+      rotateAmount: 6,
+      duration: 6.5,
+      zIndex: 10,
+    },
+    fruits: [
+      { 
+        src: '/flowers/cosmic-caviar/fruit1.webp', 
+        sizeMobile: 130, 
+        sizeDesktop: 170,
+        leftMobile: '12%', 
+        leftDesktop: '22%',
+        topMobile: '18%', 
+        topDesktop: '18%',
+        delay: 0 
+      },
+      { 
+        src: '/flowers/cosmic-caviar/fruit2.webp', 
+        sizeMobile: 105, 
+        sizeDesktop: 140,
+        leftMobile: '70%', 
+        leftDesktop: '70%',
+        topMobile: '30%', 
+        topDesktop: '30%',
+        delay: 1.1 
+      },
+      { 
+        src: '/flowers/cosmic-caviar/fruit3.webp', 
+        sizeMobile: 200, 
+        sizeDesktop: 220,
+        leftMobile: '50%', 
+        leftDesktop: '29%',
+        topMobile: '65%', 
+        topDesktop: '68%',
+        delay: 0.7, 
+        rotate: -18 
+      },
+      { 
+        src: '/flowers/cosmic-caviar/fruit4.webp', 
+        sizeMobile: 168, 
+        sizeDesktop: 215,
+        leftMobile: '60%', 
+        leftDesktop: '72%',
+        topMobile: '35%', 
+        topDesktop: '73%',
+        delay: 2.2 
+      },
+    ],
+    strainInfo: {
+      name: 'Cosmic Caviar',
+      type: 'Indica',
+      aroma: 'Rich berries, earthy notes, dark fruit',
+      effects: ['Deep Relaxation', 'Full Body Melt', 'Tranquility'],
+      description: 'Cosmic Caviar delivers a truly premium Indica experience with rich, complex flavors that transport you to another dimension. The taste profile features dark berries, earthy undertones, and hints of luxury. Effects are deeply sedating and relaxing—perfect for evening use when you want to completely unwind and melt into a state of cosmic tranquility.'
+    }
   },
 ];
 
@@ -532,8 +796,8 @@ const getAllImagesToPreload = (list: typeof flavors = flavors, mobile?: boolean)
     // фон нужен один: под телефон или под компьютер
     if (mobile !== true) images.push(flavor.bgImage);
     if (mobile !== false) images.push(flavor.bgImageMobile);
-    // Изображения вейпов
-    images.push(flavor.vapeImage);
+    // Изображения цветов
+    images.push(flavor.flowerImage);
     // Preroll и Tube
     images.push(flavor.preroll.src);
     images.push(flavor.tube.src);
@@ -547,7 +811,6 @@ const getAllImagesToPreload = (list: typeof flavors = flavors, mobile?: boolean)
   return [...new Set(images)];
 };
 
-// Компонент загрузочного экрана
 // Компонент загрузочного экрана
 const LoadingScreen = ({ progress, isLoading }: { progress: number; isLoading: boolean }) => {
   return (
@@ -564,15 +827,15 @@ const LoadingScreen = ({ progress, isLoading }: { progress: number; isLoading: b
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-[#00d4ff]/5 blur-3xl" />
       </div>
       
-      {/* Логотип с анимацией */}
+      {/* Логотип с анимацией (3D вращение) */}
       <motion.div
-animate={{ 
-  scale: [1, 1.05, 1],
-  rotateY: [0, 360],
-}}
+        animate={{ 
+          scale: [1, 1.05, 1],
+          rotateY: [0, 360],
+        }}
         transition={{ 
           scale: { duration: 1.5, repeat: Infinity, ease: "easeInOut" },
-          rotate: { duration: 2, repeat: Infinity, ease: "linear" }
+          rotateY: { duration: 2, repeat: Infinity, ease: "linear" }
         }}
         className="relative w-24 h-24 md:w-32 md:h-32 mb-8"
       >
@@ -590,7 +853,7 @@ animate={{
         transition={{ delay: 0.2 }}
         className="text-2xl md:text-3xl font-bold tracking-[0.2em] text-white mb-4"
       >
-        ASTRO VAPE
+        ASTRO FLOWERS
       </motion.h1>
       
       {/* Прогресс-бар */}
@@ -635,14 +898,83 @@ animate={{
   );
 };
 
-export default function VapePage() {
+// Компонент выпадающего списка для выбора продукта (выпадает вверх)
+const ProductSelector = ({ 
+  activeIndex, 
+  onSelect 
+}: { 
+  activeIndex: number; 
+  onSelect: (index: number) => void;
+}) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const products = flavors.map((flavor, index) => ({
+    id: flavor.id,
+    name: flavor.name,
+    index
+  }));
+
+  const selectedProduct = products[activeIndex];
+
+  return (
+    <div className="relative w-full max-w-md mx-auto">
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-full flex items-center justify-between px-6 py-4 bg-black/60 backdrop-blur-md border-2 border-[#00d4ff]/50 rounded-xl hover:border-[#00d4ff] transition-all duration-300 group"
+      >
+        <div className="flex items-center gap-3">
+          <span className="text-xs font-mono text-[#00d4ff] uppercase tracking-wider">SELECT PRODUCT:</span>
+          <span className="text-base md:text-lg font-bold text-white">{selectedProduct?.name}</span>
+        </div>
+        <motion.div
+          animate={{ rotate: isOpen ? 180 : 0 }}
+          transition={{ duration: 0.3 }}
+        >
+          <ChevronDown className="w-5 h-5 text-[#00d4ff]" />
+        </motion.div>
+      </button>
+
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            transition={{ duration: 0.2 }}
+            className="absolute bottom-full left-0 right-0 mb-2 bg-black/90 backdrop-blur-md border border-[#00d4ff]/30 rounded-xl overflow-hidden z-50 max-h-80 overflow-y-auto custom-scrollbar"
+          >
+            {products.map((product) => (
+              <button
+                key={product.id}
+                onClick={() => {
+                  onSelect(product.index);
+                  setIsOpen(false);
+                }}
+                className={`w-full px-6 py-4 text-left transition-all duration-300 hover:bg-[#00d4ff]/10 ${
+                  activeIndex === product.index ? 'bg-[#00d4ff]/20 text-[#00d4ff]' : 'text-white/80'
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-base font-medium">{product.name}</span>
+                  {activeIndex === product.index && (
+                    <div className="w-2 h-2 rounded-full bg-[#00d4ff]" />
+                  )}
+                </div>
+              </button>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
+export default function FlowersPage() {
   const router = useRouter();
   const [activeIndex, setActiveIndex] = useState(0);
   const [prevIndex, setPrevIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
   const [showDescription, setShowDescription] = useState(false);
-  const [showFlavors, setShowFlavors] = useState(false);
-  const [expandedFlavor, setExpandedFlavor] = useState<string | null>(null);
+  const [showStrains, setShowStrains] = useState(false);
   const [selectedFeature, setSelectedFeature] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [loadProgress, setLoadProgress] = useState(0);
@@ -725,7 +1057,7 @@ export default function VapePage() {
     setPrevIndex(activeIndex);
   }, [activeIndex]);
 
-  // Определяем мобильное устройство
+  // Detect mobile device
   useEffect(() => {
     const physicalWidth = window.screen.width;
     const physicalHeight = window.screen.height;
@@ -736,7 +1068,7 @@ export default function VapePage() {
     setIsMobile(isMobileDevice);
   }, []);
 
-  // Получаем текущие размеры и позиции для элемента (preroll, tube)
+  // Get current styles for element (preroll, tube)
   const getElementStyles = (element: ExtraElement) => {
     const size = isMobile ? element.sizeMobile : element.sizeDesktop;
     const left = isMobile ? element.leftMobile : element.leftDesktop;
@@ -751,7 +1083,7 @@ export default function VapePage() {
     };
   };
 
-  // Получаем текущие размеры и позиции для фруктов
+  // Get current styles for fruit
   const getFruitStyles = (fruit: Fruit) => {
     const size = isMobile ? fruit.sizeMobile : fruit.sizeDesktop;
     const left = isMobile ? fruit.leftMobile : fruit.leftDesktop;
@@ -764,7 +1096,7 @@ export default function VapePage() {
     };
   };
 
-  // Модальное окно с описанием фичи
+  // Feature modal with description
   const FeatureModal = () => {
     if (!selectedFeature) return null;
     const data = featuresData[selectedFeature];
@@ -810,25 +1142,25 @@ export default function VapePage() {
     );
   };
 
-  // Описание продукта с кликабельными кнопками
+  // Product description with clickable buttons
   const DescriptionContent = () => (
     <div className="space-y-6 md:space-y-8">
       <div>
-        <h3 className="text-2xl md:text-4xl font-bold text-white mb-3 md:mb-4">Astro Kit contains</h3>
+        <h3 className="text-2xl md:text-4xl font-bold text-white mb-3 md:mb-4">ASTRO FUEL Kit contains</h3>
         <div className="space-y-4 md:space-y-6">
           <button
-            onClick={() => setSelectedFeature('vape')}
+            onClick={() => setSelectedFeature('flower')}
             className="w-full text-left group cursor-pointer"
           >
-            <p className="font-semibold text-[#00d4ff] text-base md:text-xl group-hover:text-[#00d4ff]/80 transition-colors">2g Dual Tank</p>
-            <p className="text-sm md:text-base leading-relaxed text-gray-300">60 Days Cured Live Resin Liquid Diamonds Vape<br />A stellar blend of two cosmic strains, ready to launch your senses.</p>
+            <p className="font-semibold text-[#00d4ff] text-base md:text-xl group-hover:text-[#00d4ff]/80 transition-colors">Premium Indoor Flower</p>
+            <p className="text-sm md:text-base leading-relaxed text-gray-300">Hand-trimmed premium buds with rich terpene profile<br />Experience the pinnacle of cannabis cultivation.</p>
           </button>
           <button
             onClick={() => setSelectedFeature('preroll')}
             className="w-full text-left group cursor-pointer"
           >
             <p className="font-semibold text-[#00d4ff] text-base md:text-xl group-hover:text-[#00d4ff]/80 transition-colors">.6g Quad-Infused Preroll</p>
-            <p className="text-sm md:text-base leading-relaxed text-gray-300">Experience a supernova of flavor and potency, featuring a perfect fusion of the vape&apos;s twin strains.</p>
+            <p className="text-sm md:text-base leading-relaxed text-gray-300">Experience a supernova of flavor and potency, featuring a perfect fusion of premium flower strains.</p>
           </button>
           <button
             onClick={() => setSelectedFeature('card')}
@@ -844,10 +1176,10 @@ export default function VapePage() {
         <h3 className="text-xl md:text-3xl font-bold text-white mb-3 md:mb-4">Features:</h3>
         <div className="flex flex-wrap gap-2 md:gap-3">
           <button
-            onClick={() => setSelectedFeature('vape')}
+            onClick={() => setSelectedFeature('flower')}
             className="px-3 py-1 md:px-4 md:py-2 bg-[#00d4ff]/20 border border-[#00d4ff]/50 rounded-full text-sm md:text-base text-[#00d4ff] hover:bg-[#00d4ff]/30 transition-all cursor-pointer"
           >
-            Vape
+            Flower
           </button>
           <button
             onClick={() => setSelectedFeature('preroll')}
@@ -868,69 +1200,42 @@ export default function VapePage() {
     </div>
   );
 
-  // Компонент списка вкусов с раскрывающимся описанием
-  const FlavorsListContent = () => {
-    const toggleFlavor = (flavorName: string) => {
-      if (expandedFlavor === flavorName) {
-        setExpandedFlavor(null);
-      } else {
-        setExpandedFlavor(flavorName);
-      }
-    };
+  // Strain info component - expanded description for each product
+  const StrainInfoContent = () => {
+    const strain = activeFlavor.strainInfo;
 
     return (
-      <div className="space-y-4">
-        <h3 className="text-2xl md:text-3xl font-bold text-white mb-4 md:mb-5 text-center md:text-left">
-          Available Flavors
-        </h3>
-        <div className="space-y-3 md:space-y-4">
-          {activeFlavor.flavorsList.map((flavor, idx) => (
-            <div key={idx} className="border-b border-white/10 pb-3">
-              <div
-                className="flex justify-between items-center cursor-pointer group"
-                onClick={() => toggleFlavor(flavor.name)}
-              >
-                <div>
-                  <p className={`font-semibold text-sm md:text-base transition-colors ${
-                    expandedFlavor === flavor.name ? 'text-[#00d4ff]' : 'text-white group-hover:text-[#00d4ff]'
-                  }`}>
-                    {flavor.name}
-                  </p>
-                  <p className="text-xs text-[#00d4ff] opacity-80">{flavor.type}</p>
-                </div>
-                <motion.svg 
-                  className={`w-4 h-4 transition-colors ${
-                    expandedFlavor === flavor.name ? 'text-[#00d4ff]' : 'text-white/50 group-hover:text-[#00d4ff]'
-                  }`} 
-                  fill="none" 
-                  viewBox="0 0 24 24" 
-                  stroke="currentColor"
-                  animate={{ rotate: expandedFlavor === flavor.name ? 90 : 0 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </motion.svg>
-              </div>
-              
-              <AnimatePresence>
-                {expandedFlavor === flavor.name && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="mt-3 pt-3 border-t border-[#00d4ff]/30 bg-gradient-to-r from-[#00d4ff]/5 to-transparent rounded-lg p-3">
-                      <p className="text-xs md:text-sm text-gray-300 leading-relaxed">
-                        {flavor.fullDescription || flavor.description}
-                      </p>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          ))}
+      <div className="space-y-5">
+        <div className="text-center md:text-left">
+          <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">Strain Profile</h3>
+          <div className="w-16 h-0.5 bg-[#00d4ff] mx-auto md:mx-0 mb-4"></div>
+        </div>
+        
+        <div>
+          <p className="text-sm text-white/70 mb-3">{strain.type}</p>
+        </div>
+
+        <div>
+          <h5 className="text-sm font-semibold text-white/90 mb-2">Aroma:</h5>
+          <p className="text-sm text-gray-300 leading-relaxed">{strain.aroma}</p>
+        </div>
+
+        <div>
+          <h5 className="text-sm font-semibold text-white/90 mb-2">Effects:</h5>
+          <div className="flex flex-wrap gap-2">
+            {strain.effects.map((effect, idx) => (
+              <span key={idx} className="px-2 py-1 bg-white/5 border border-white/20 rounded-full text-xs text-gray-300">
+                {effect}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="pt-2">
+          <h5 className="text-sm font-semibold text-white/90 mb-2">Description:</h5>
+          <p className="text-sm text-gray-300 leading-relaxed">
+            {strain.description}
+          </p>
         </div>
       </div>
     );
@@ -953,7 +1258,7 @@ export default function VapePage() {
             transition={{ duration: 0.5, ease: "easeInOut" }}
             className="absolute inset-0"
           >
-            {/* Фон */}
+            {/* Background */}
             <div className="absolute inset-0">
               <picture>
                 <source srcSet={activeFlavor.bgImageMobile} media="(max-width: 768px)" />
@@ -962,26 +1267,26 @@ export default function VapePage() {
               <div className="absolute inset-0 bg-black/30" />
             </div>
 
-            {/* Description для десктопа (слева) */}
+            {/* Description for desktop (left) */}
             {!isMobile && (
               <div className="absolute left-8 top-1/2 -translate-y-1/2 z-[15] max-w-[600px] w-[560px] bg-black/60 backdrop-blur-md rounded-2xl p-8 border border-white/20 pointer-events-auto">
                 <DescriptionContent />
               </div>
             )}
 
-            {/* Flavors для десктопа (справа) */}
+            {/* Strain Info for desktop (right) */}
             {!isMobile && (
               <div className="absolute right-8 top-1/2 -translate-y-1/2 z-[15] max-w-[400px] w-[360px] bg-black/60 backdrop-blur-md rounded-2xl p-6 border border-white/20 pointer-events-auto max-h-[85vh] overflow-y-auto custom-scrollbar">
-                <FlavorsListContent />
+                <StrainInfoContent />
               </div>
             )}
 
-            {/* TUBE - за вейпом - выезжает слева */}
+            {/* TUBE - behind flower - slides in from left */}
             <motion.div
               key={`tube-${activeFlavor.id}`}
-              initial={{ opacity: 0, x: -200 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 200 }}
+              initial={{ opacity: 0, x: -200, scale: 0.8 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={{ opacity: 0, x: 200, scale: 0.8 }}
               transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
               className="absolute pointer-events-none"
               style={{
@@ -1009,13 +1314,13 @@ export default function VapePage() {
               </motion.div>
             </motion.div>
 
-            {/* FRUIT3 - ЗА вейпом - выезжает справа */}
+            {/* FRUIT3 - ЗА flower - slides in from right */}
             {activeFlavor.fruits[2] && (
               <motion.div
                 key={`fruit3-${activeFlavor.id}`}
-                initial={{ opacity: 0, x: 200 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -200 }}
+                initial={{ opacity: 0, x: 200, scale: 0.8 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={{ opacity: 0, x: -200, scale: 0.8 }}
                 transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
                 className="absolute pointer-events-none"
                 style={{ 
@@ -1023,7 +1328,7 @@ export default function VapePage() {
                   top: getFruitStyles(activeFlavor.fruits[2]).top, 
                   width: getFruitStyles(activeFlavor.fruits[2]).size, 
                   height: getFruitStyles(activeFlavor.fruits[2]).size, 
-                  zIndex: 19
+                  zIndex: 21
                 }}
               >
                 <motion.div
@@ -1043,12 +1348,12 @@ export default function VapePage() {
               </motion.div>
             )}
 
-            {/* PREROLL - перед вейпом - выезжает сверху */}
+            {/* PREROLL - перед flower - slides in from top */}
             <motion.div
               key={`preroll-${activeFlavor.id}`}
-              initial={{ opacity: 0, y: -200 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 200 }}
+              initial={{ opacity: 0, y: -200, scale: 0.8 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 200, scale: 0.8 }}
               transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}
               className="absolute pointer-events-none"
               style={{
@@ -1076,12 +1381,16 @@ export default function VapePage() {
               </motion.div>
             </motion.div>
 
-            {/* Остальные фрукты (fruit1, fruit2, fruit4) - СКРЫТЫ */}
-            {false && activeFlavor.fruits.map((fruit, i) => {
+            {/* Остальные фрукты (fruit1, fruit2, fruit4) - ПЕРЕД flower - slides in from bottom */}
+            {activeFlavor.fruits.map((fruit, i) => {
               if (i === 2) return null;
               return (
                 <motion.div
                   key={i}
+                  initial={{ opacity: 0, y: 200, scale: 0.8 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -200, scale: 0.8 }}
+                  transition={{ duration: 0.6, ease: "easeOut", delay: 0.25 + i * 0.05 }}
                   className="absolute pointer-events-none"
                   style={{ 
                     left: getFruitStyles(fruit).left, 
@@ -1090,33 +1399,35 @@ export default function VapePage() {
                     height: getFruitStyles(fruit).size, 
                     zIndex: 100
                   }}
-                  animate={{
-                    y: [0, -35, 0],
-                    rotate: [fruit.rotate || 0, (fruit.rotate || 0) + 20, fruit.rotate || 0],
-                  }}
-                  transition={{
-                    duration: 7.5 + i,
-                    repeat: Infinity,
-                    delay: fruit.delay,
-                    ease: "easeInOut",
-                  }}
                 >
-                  <img src={fruit.src} alt="" className="w-full h-full object-contain drop-shadow-2xl" />
+                  <motion.div
+                    animate={{
+                      y: [0, -35, 0],
+                      rotate: [fruit.rotate || 0, (fruit.rotate || 0) + 20, fruit.rotate || 0],
+                    }}
+                    transition={{
+                      duration: 7.5 + i,
+                      repeat: Infinity,
+                      delay: fruit.delay,
+                      ease: "easeInOut",
+                    }}
+                  >
+                    <img src={fruit.src} alt="" className="w-full h-full object-contain drop-shadow-2xl" />
+                  </motion.div>
                 </motion.div>
               );
             })}
           </motion.div>
         </AnimatePresence>
 
-        {/* Модальное окно для фич */}
+        {/* Feature modal */}
         <AnimatePresence>
           {selectedFeature && <FeatureModal />}
         </AnimatePresence>
 
+        {/* Back button */}
         {/* меню сайта: на компьютере вкладки, на телефоне кнопка справа от Description и Flavors */}
         <MobileMenu tabsClassName="md:top-12" mobileButton={{ top: 27, right: 10, size: 48 }} />
-
-        {/* Кнопка назад */}
         <motion.button
           onClick={() => router.back()}
           className="fixed top-8 left-4 md:top-12 md:left-8 z-50 flex items-center gap-2 px-4 py-2 md:px-5 md:py-2.5 bg-black/30 backdrop-blur-md rounded-full border border-white/20 hover:border-white/40 transition-all duration-300 group"
@@ -1130,7 +1441,7 @@ export default function VapePage() {
           <span className="hidden sm:inline text-sm md:text-base font-medium text-white/90 group-hover:text-white transition-colors duration-300">Back</span>
         </motion.button>
 
-        {/* Кнопки для мобильных */}
+        {/* Mobile buttons */}
         {isMobile && (
           <div className="fixed top-8 right-[64px] z-50 flex gap-2">
             <motion.button
@@ -1143,18 +1454,18 @@ export default function VapePage() {
               <span className="text-sm font-medium text-white">Description</span>
             </motion.button>
             <motion.button
-              onClick={() => setShowFlavors(true)}
+              onClick={() => setShowStrains(true)}
               className="px-3 py-2 bg-black/30 backdrop-blur-md rounded-full border border-white/20 hover:border-white/40 transition-all duration-300"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              <span className="text-sm font-medium text-white">Flavors</span>
+              <span className="text-sm font-medium text-white">Strain Info</span>
             </motion.button>
           </div>
         )}
 
-        {/* Модальное окно Description для мобильных */}
+        {/* Mobile Description Modal */}
         <AnimatePresence>
           {isMobile && showDescription && (
             <motion.div
@@ -1183,15 +1494,15 @@ export default function VapePage() {
           )}
         </AnimatePresence>
 
-        {/* Модальное окно Flavors для мобильных */}
+        {/* Mobile Strain Info Modal */}
         <AnimatePresence>
-          {isMobile && showFlavors && (
+          {isMobile && showStrains && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
-              onClick={() => setShowFlavors(false)}
+              onClick={() => setShowStrains(false)}
             >
               <motion.div
                 initial={{ scale: 0.9, y: 50 }}
@@ -1201,49 +1512,57 @@ export default function VapePage() {
                 onClick={(e) => e.stopPropagation()}
               >
                 <button
-                  onClick={() => setShowFlavors(false)}
+                  onClick={() => setShowStrains(false)}
                   className="absolute top-4 right-4 p-1 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
                 >
                   <X className="w-5 h-5 text-white" />
                 </button>
-                <FlavorsListContent />
+                <StrainInfoContent />
               </motion.div>
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Текст сверху - для мобильных по центру, для ПК - в правом верхнем углу */}
+        {/* Title text - different for mobile and desktop */}
         <AnimatePresence mode="wait">
           <motion.div
             key={`text-${activeFlavor.id}`}
             className={`z-30 ${
               isMobile 
-                ? 'absolute top-24 left-1/2 -translate-x-1/2 text-center' 
+                ? 'absolute top-20 left-1/2 -translate-x-1/2 text-center whitespace-nowrap' 
                 : 'absolute top-12 right-12 text-right'
             }`}
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
           >
-            <div className={`uppercase tracking-[5px] text-sm mb-4 opacity-80 ${!isMobile && 'text-right'}`}>ASTRO KIT</div>
-            <h2 className={`text-6xl md:text-8xl font-black tracking-tighter drop-shadow-lg ${!isMobile && 'text-right'}`}>
+            {!isMobile && (
+              <div className={`uppercase tracking-[5px] text-sm mb-4 opacity-80 ${!isMobile && 'text-right'}`}>
+                ASTRO FUEL KIT
+              </div>
+            )}
+            <h2 className={`font-black tracking-tighter drop-shadow-lg ${
+              isMobile 
+                ? 'text-5xl' 
+                : 'text-6xl md:text-8xl text-right'
+            }`}>
               {activeFlavor.name}
             </h2>
           </motion.div>
         </AnimatePresence>
 
-        {/* Центральное изображение вейпа */}
-        <div className="relative z-20 flex items-center justify-center">
-          <div className="relative w-[300px] h-[300px] md:w-[500px] md:h-[500px]">
+        {/* Central flower image */}
+        <div className="relative z-20 flex items-center justify-center pointer-events-none">{/* картинка продукта не ловит клики: её прозрачные поля лежат поверх кнопок слева */}
+          <div className="relative w-[600px] h-[600px] md:w-[860px] md:h-[860px]">
             <img
-              src={prevFlavor.vapeImage}
+              src={prevFlavor.flowerImage}
               alt=""
               className="absolute inset-0 w-full h-full object-contain drop-shadow-2xl transition-opacity duration-500 ease-in-out"
               style={{ opacity: 0 }}
             />
             <img
-              src={activeFlavor.vapeImage}
+              src={activeFlavor.flowerImage}
               alt={activeFlavor.name}
               className="absolute inset-0 w-full h-full object-contain drop-shadow-2xl transition-opacity duration-500 ease-in-out"
               style={{ opacity: 1 }}
@@ -1252,37 +1571,12 @@ export default function VapePage() {
         </div>
       </div>
 
-      {/* Кнопки-миниатюры */}
-      <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50">
-        <div className="flex gap-3 md:gap-4 bg-black/30 backdrop-blur-md px-4 py-3 md:px-6 md:py-4 rounded-full">
-          {flavors.map((flavor, index) => (
-            <motion.button
-              key={flavor.id}
-              onClick={() => setActiveIndex(index)}
-              whileHover={{ scale: 1.15, y: -4 }}
-              whileTap={{ scale: 0.95 }}
-              className="relative"
-            >
-              <div className={`
-                w-14 h-14 md:w-20 md:h-20
-                transition-all duration-300
-                ${activeIndex === index ? 'scale-110 drop-shadow-xl' : 'opacity-60 hover:opacity-100'}
-              `}>
-                <img src={flavor.vapeImage} alt={flavor.name} className="w-full h-full object-contain" />
-              </div>
-              {activeIndex === index && (
-                <motion.div
-                  layoutId="activeDot"
-                  className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-white"
-                  transition={{ duration: 0.3 }}
-                />
-              )}
-            </motion.button>
-          ))}
-        </div>
+      {/* Product Selector - по центру, на месте бывших миниатюр */}
+      <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 w-full max-w-md px-4">
+        <ProductSelector activeIndex={activeIndex} onSelect={setActiveIndex} />
       </div>
 
-      {/* Стили для скроллбара */}
+      {/* Scrollbar styles */}
       <style jsx>{`
         .custom-scrollbar::-webkit-scrollbar {
           width: 6px;

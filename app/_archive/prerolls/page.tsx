@@ -862,7 +862,7 @@ export default function PrerollsPage() {
         </AnimatePresence>
 
         {/* Центральное изображение prerollmain */}
-        <div className="relative z-20 flex items-center justify-center">
+        <div className="relative z-20 flex items-center justify-center pointer-events-none">{/* картинка продукта не ловит клики: её прозрачные поля лежат поверх кнопок слева */}
           <div className="relative w-[500px] h-[500px] md:w-[750px] md:h-[750px]">
             <img
               src={prevFlavor.prerollMainImage}

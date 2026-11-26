@@ -7,6 +7,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { MobileMenu } from "@/components/ui/mobile-menu"
 import Link from "next/link"
 import { SectionLinks, WAR_MAP_TILE } from "@/components/section-links"
+import { LazyVideo } from "@/components/ui/lazy-video"
 import { ArrowLeft, Search, Sparkles, Zap, Globe, User, Rocket, Star, X, ChevronDown } from 'lucide-react';
 
 // --- ТИПЫ ДАННЫХ ---
@@ -221,12 +222,11 @@ const FlipCard = ({ card, onCardClick }: { card: Card; onCardClick: (card: Card)
         <div className={`backface-hidden w-full rounded-xl overflow-hidden bg-gradient-to-b ${styles.bg} border-2 ${styles.border} shadow-xl ${styles.glow}`}>
           <div className="aspect-[3/4] relative">
             {card.vid ? (
-              <video
+              // ролик качается и играет, только пока карта на экране; до этого видна картинка карты
+              <LazyVideo
                 src={card.vid}
-                autoPlay
-                muted
-                loop
-                playsInline
+                poster={encodeURI(thumbOf(card.img))}
+                rootMargin="0px"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
             ) : (
@@ -251,8 +251,9 @@ const FlipCard = ({ card, onCardClick }: { card: Card; onCardClick: (card: Card)
             
             <div className="absolute bottom-0 left-0 right-0 p-4">
               <div className="flex justify-between gap-2 mb-1.5">
-                <span className="text-xs font-mono text-white/70">⚡ POWER {card.power}</span>
-                <span className="text-xs font-mono text-white/70">❤️ HEALTH {card.cost}</span>
+                {/* на телефоне карта узкая: слова прячем, остаются значок и число, строка не переносится */}
+                <span className="text-xs font-mono text-white/70 whitespace-nowrap">⚡ <span className="hidden md:inline">POWER </span>{card.power}</span>
+                <span className="text-xs font-mono text-white/70 whitespace-nowrap">❤️ <span className="hidden md:inline">HEALTH </span>{card.cost}</span>
               </div>
               <h3 className="text-sm md:text-base font-bold text-white truncate">{card.name}</h3>
             </div>
@@ -532,14 +533,8 @@ function CardsPageContent() {
               >
                 Open the War Map
               </Link>
-              <Link
-                href="/cargobay"
-                className="rounded-full border border-white/40 px-5 py-2.5 text-sm font-bold tracking-wide text-white transition-colors duration-300 hover:border-[#00d4ff] hover:text-[#00d4ff]"
-              >
-                See the products
-              </Link>
             </div>
-            <p className="mt-3 text-xs text-white/50">Your cards fight on the War Map. Every ASTRO product carries a card.</p>
+            <p className="mt-3 text-xs text-white/50">Your cards fight on the War Map. Swear a card to a House.</p>
           </motion.div>
         </div>
       </div>
@@ -685,18 +680,8 @@ function CardsPageContent() {
         </div>
       </div>
 
-      {/* Куда дальше: карта войны и продукты */}
-      <SectionLinks tiles={[WAR_MAP_TILE]} kicker="YOUR CARDS FIGHT ON THE WAR MAP">
-        <div className="mt-8 flex flex-col items-center justify-center gap-4 text-center md:flex-row">
-          <p className="text-sm text-white/70">Every ASTRO product carries a card.</p>
-          <Link
-            href="/cargobay"
-            className="rounded-full border border-white/40 px-5 py-2.5 text-sm font-bold tracking-wide text-white transition-colors duration-300 hover:border-[#00d4ff] hover:text-[#00d4ff]"
-          >
-            See the products
-          </Link>
-        </div>
-      </SectionLinks>
+      {/* Куда дальше: карта войны */}
+      <SectionLinks tiles={[WAR_MAP_TILE]} kicker="YOUR CARDS FIGHT ON THE WAR MAP" />
       {/* место под кнопку Back, чтобы она не лежала на блоке */}
       <div className="h-16" aria-hidden="true" />
 

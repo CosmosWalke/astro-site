@@ -8,7 +8,6 @@ import { HeroStoryCombined } from '@/components/hero-story-combined'
 import { EchoOrigin } from '@/components/EchoOrigin'
 import { VoidAstroCycle } from '@/components/VoidAstroCycle'
 import { ComicSection } from '@/components/comic-section'
-import { ProjectSection } from '@/components/project-section'
 import { CardsSection } from '@/components/CardsSection'
 import { MapSection } from '@/components/MapSection'
 import { Footer } from '@/components/footer'
@@ -279,10 +278,6 @@ export default function Home() {
             <ComicSection />
           </div>
 
-          {/* Products Section */}
-          <div id="products" className="relative">
-            <ProjectSection />
-          </div>
         </div>
 
         <Footer />

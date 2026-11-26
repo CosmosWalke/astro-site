@@ -9,11 +9,16 @@ export function LazyVideo({
   className,
   style,
   videoRef,
+  poster,
+  rootMargin = '300px 0px',
 }: {
   src: string
   className?: string
   style?: React.CSSProperties
   videoRef?: React.MutableRefObject<HTMLVideoElement | null>
+  // картинка, которая видна, пока ролик не начал играть
+  poster?: string
+  rootMargin?: string
 }) {
   const ref = useRef<HTMLVideoElement | null>(null)
   const [near, setNear] = useState(false)
@@ -30,11 +35,11 @@ export function LazyVideo({
           el.pause()
         }
       },
-      { rootMargin: '300px 0px' },
+      { rootMargin },
     )
     io.observe(el)
     return () => io.disconnect()
-  }, [])
+  }, [rootMargin])
 
   useEffect(() => {
     if (near) ref.current?.play().catch(() => {})
@@ -48,6 +53,7 @@ export function LazyVideo({
       }}
       src={near ? src : undefined}
       preload="none"
+      poster={poster}
       loop
       muted
       playsInline

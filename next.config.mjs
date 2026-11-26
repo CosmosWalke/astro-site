@@ -12,6 +12,10 @@ const nextConfig = {
   turbopack: {
     root: dirname(fileURLToPath(import.meta.url)),
   },
+  // страницы продуктов сняты с сайта (лежат в app/_archive): старые адреса ведут на главную
+  async redirects() {
+    return ['/cargobay', '/vape', '/prerolls', '/flowers', '/panorama'].map((source) => ({ source, destination: '/', permanent: false }))
+  },
   allowedDevOrigins: ['192.168.0.25', 'localhost', '127.0.0.1'],
 }
 

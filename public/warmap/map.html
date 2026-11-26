@@ -1382,7 +1382,7 @@ svg text[font-family*="Spectral"]{font-family:var(--f-spectral)}
               <button class="btn wide primary warOnly" id="ctaPledgeWide" type="button">Pledge a card</button>
               <button class="btn wide" id="ctaAdd" type="button">Add a card</button>
             </div>
-            <p class="t-marg vaultGet">Need cards? They come with every ASTRO product. <a href="/cargobay" target="_top">See the products</a> <span aria-hidden="true">·</span> <a href="/cards" target="_top">See all cards</a></p>
+            <p class="t-marg vaultGet">Want to see the whole collection? <a href="/cards" target="_top">See all cards</a></p>
           </div>
           <div class="leafPad">
             <div class="sectHead"><h2 class="t-sect">How The Map Moves</h2></div>
@@ -4016,7 +4016,7 @@ function openRecord(card,house,tid,pts){
     e.target.textContent='Saved · or long-press the sheet';
   });
   $('#recCopy').addEventListener('click',e=>{
-    const txt='My card carries a name now. The map carries it too.\n\n#cannabis #420 #scifi #digitalart #tradingcards';
+    const txt='My card carries a name now. The map carries it too.\n\n#scifi #digitalart #tradingcards';
     navigator.clipboard&&navigator.clipboard.writeText(txt);
     e.target.textContent='Copied';
   });

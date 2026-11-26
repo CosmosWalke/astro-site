@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react'
 
 // Фильм на прокрутке: кадры рисуются на canvas, прокрутка управляет плёнкой
-const FRAME_COUNT = 481
+// Фильм идёт до кадра 270 (флот Федерации). Кадры 271-481 (кабина с продуктом на пульте) не показываются.
+const FRAME_COUNT = 270
 const FRAME_W = 720
 const FRAME_H = 1280
 const frameSrc = (i: number) => `/film/home/f_${String(i + 1).padStart(4, '0')}.jpg`
@@ -25,9 +26,8 @@ interface Beat {
 // Появление текста по ходу фильма (доли прокрутки 0..1)
 const BEATS: Beat[] = [
   { in: -0.1, peak: 0, hold: 0.04, out: 0.1 },
-  { in: 0.15, peak: 0.2, hold: 0.27, out: 0.33 },
-  { in: 0.42, peak: 0.47, hold: 0.53, out: 0.59 },
-  { in: 0.88, peak: 0.94, hold: 2, out: 3 }, // финал: не гаснет
+  { in: 0.24, peak: 0.32, hold: 0.46, out: 0.56 },
+  { in: 0.72, peak: 0.82, hold: 2, out: 3 }, // финал: не гаснет
 ]
 
 function beatAlpha(b: Beat, p: number) {
@@ -262,7 +262,7 @@ export function ScrollFilm({ onPhaseChange }: { onPhaseChange?: (phase: FilmPhas
   }
 
   return (
-    <div ref={driverRef} className="relative h-[660vh]">
+    <div ref={driverRef} className="relative h-[400vh]">
       <div ref={stageRef} className="fixed inset-x-0 top-0 h-[100lvh] w-full overflow-hidden bg-[#0a0820] will-change-transform">
         <canvas
           ref={canvasRef}
@@ -286,7 +286,7 @@ export function ScrollFilm({ onPhaseChange }: { onPhaseChange?: (phase: FilmPhas
             />
           </h1>
           <p className="mt-5 max-w-xs text-sm text-white/75 md:max-w-md md:text-base">
-            Cards, a comic saga and the Astro Kit lineup. One universe.
+            Cards, a comic saga and a war between five Houses. One universe.
           </p>
         </div>
 
@@ -301,13 +301,6 @@ export function ScrollFilm({ onPhaseChange }: { onPhaseChange?: (phase: FilmPhas
           <p className="mb-3 font-mono text-[11px] tracking-[0.4em] text-[#f4c56a]">ASTRO</p>
           <h2 className="film-display mx-auto max-w-[14ch] text-4xl leading-[0.95] text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.7)] md:mx-0 md:text-6xl">
             Five Houses went to war for it.
-          </h2>
-        </div>
-
-        <div ref={setBeat(3)} className="film-beat absolute inset-x-0 top-[13%] px-6 text-center opacity-0 md:top-0 md:bottom-0 md:left-[7%] md:right-auto md:flex md:max-w-[30vw] md:flex-col md:justify-center md:px-0 md:text-left">
-          <p className="mb-3 font-mono text-[11px] tracking-[0.4em] text-[#f4c56a]">FROM THE VOID</p>
-          <h2 className="film-display mx-auto max-w-[12ch] text-4xl leading-[0.95] text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.7)] md:mx-0 md:text-6xl">
-            Now it fits in your hand.
           </h2>
         </div>
 
