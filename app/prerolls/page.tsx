@@ -4,7 +4,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { ProductCta } from '@/components/product-cta';
-import { SiteTabs } from '@/components/ui/mobile-menu';
+import { MobileMenu } from '@/components/ui/mobile-menu';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, X } from 'lucide-react';
@@ -732,7 +732,8 @@ export default function PrerollsPage() {
           {selectedFeature && <FeatureModal />}
         </AnimatePresence>
 
-        <SiteTabs className="md:top-12" />
+        {/* меню сайта: на компьютере вкладки, на телефоне кнопка справа от Description и Flavors */}
+        <MobileMenu tabsClassName="md:top-12" mobileButton={{ top: 27, right: 10, size: 48 }} />
 
         {/* Кнопка назад */}
         <motion.button
@@ -745,15 +746,15 @@ export default function PrerollsPage() {
           whileTap={{ scale: 0.95 }}
         >
           <ArrowLeft className="w-4 h-4 md:w-5 md:h-5 text-white group-hover:-translate-x-1 transition-transform duration-300" />
-          <span className="text-sm md:text-base font-medium text-white/90 group-hover:text-white transition-colors duration-300">Back</span>
+          <span className="hidden sm:inline text-sm md:text-base font-medium text-white/90 group-hover:text-white transition-colors duration-300">Back</span>
         </motion.button>
 
         {/* Кнопки для мобильных */}
         {isMobile && (
-          <div className="fixed top-8 right-4 z-50 flex gap-3">
+          <div className="fixed top-8 right-[64px] z-50 flex gap-2">
             <motion.button
               onClick={() => setShowDescription(true)}
-              className="px-4 py-2 bg-black/30 backdrop-blur-md rounded-full border border-white/20 hover:border-white/40 transition-all duration-300"
+              className="px-3 py-2 bg-black/30 backdrop-blur-md rounded-full border border-white/20 hover:border-white/40 transition-all duration-300"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
@@ -762,7 +763,7 @@ export default function PrerollsPage() {
             </motion.button>
             <motion.button
               onClick={() => setShowFlavors(true)}
-              className="px-4 py-2 bg-black/30 backdrop-blur-md rounded-full border border-white/20 hover:border-white/40 transition-all duration-300"
+              className="px-3 py-2 bg-black/30 backdrop-blur-md rounded-full border border-white/20 hover:border-white/40 transition-all duration-300"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}

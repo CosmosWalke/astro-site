@@ -6,7 +6,7 @@ import { Menu, X } from 'lucide-react'
 import { TextScramble } from "@/components/ui/text-scramble"
 import { BackToShipButton } from "@/components/ui/back-to-ship-button";
 import AstraButton from "@/components/ui/astra-button";
-import { SiteTabs } from "@/components/ui/mobile-menu";
+import { SITE_MENU, SiteTabs } from "@/components/ui/mobile-menu";
 
 const navItems = [
   { label: 'Universe', href: '#universe' },
@@ -312,48 +312,25 @@ export function Header() {
           <div className="absolute inset-0 grid-pattern opacity-20" />
           
           <div className="relative z-10 min-h-full flex flex-col items-center justify-center py-16 px-8">
+            {/* меню ведёт по разделам сайта, как на остальных страницах */}
             <nav className="flex flex-col items-center gap-2 mb-16">
-              {navItems.map((item, index) => {
-                const sectionId = item.href.replace('#', '')
-                const isActive = activeSection === sectionId
-
-                return (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    onClick={(e) => {
-                      e.preventDefault()
-                      smoothScrollTo(sectionId)
-                      setIsMenuOpen(false)
-                    }}
-                    className={`menu-item group relative py-4 px-8 cursor-pointer ${isScrolling ? 'pointer-events-none opacity-50' : ''}`}
-                  >
-                    {isActive ? (
-                      <div className="relative inline-block">
-                        <span 
-                          className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-wide 
-                                     bg-[#39ff14] text-black px-8 py-3 rounded-r-3xl inline-block"
-                        >
-                          {item.label.toUpperCase()}
-                        </span>
-                        <span className="absolute -top-2 -right-2 text-[9px] font-mono bg-black text-[#39ff14] px-2 py-0.5 tracking-[2px] border border-[#39ff14]/50">
-                          PAGE 00{index + 1}
-                        </span>
-                      </div>
-                    ) : (
-                      <TextScramble 
-                        text={item.label.toUpperCase()} 
-                        className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-wide text-white group-hover:text-[#00d4ff] transition-colors duration-300"
-                      />
-                    )}
-
-                    <span className="absolute -left-8 top-1/2 -translate-y-1/2 text-sm font-mono text-[#6b6b7b] group-hover:text-[#00d4ff] transition-colors duration-300">
-                      0{index + 1}
-                    </span>
-                    <span className="absolute -right-16 top-1/2 w-12 h-px bg-[#2a2a38] group-hover:bg-[#00d4ff] group-hover:w-24 transition-all duration-300" />
-                  </a>
-                )
-              })}
+              {SITE_MENU.map((item, index) => (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  onClick={() => setIsMenuOpen(false)}
+                  className="menu-item group relative py-3 px-8 cursor-pointer"
+                >
+                  <TextScramble
+                    text={item.label}
+                    className={`text-3xl md:text-4xl lg:text-5xl font-bold tracking-wide transition-colors duration-300 group-hover:text-[#00d4ff] ${item.id === 'about' ? 'text-[#00d4ff]' : 'text-white'}`}
+                  />
+                  <span className="absolute -left-8 top-1/2 -translate-y-1/2 text-sm font-mono text-[#6b6b7b] group-hover:text-[#00d4ff] transition-colors duration-300">
+                    0{index + 1}
+                  </span>
+                </a>
+              ))}
             </nav>
 
             <div className="flex flex-wrap justify-center gap-6 text-sm text-[#6b6b7b]">

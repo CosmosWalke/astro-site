@@ -72,11 +72,15 @@ interface MobileMenuProps {
   tabs?: boolean
   // Поправка положения вкладок под шапку конкретной страницы
   tabsClassName?: string
+  // Кнопка меню на телефоне: своё место и размер там, где верх экрана занят кнопками страницы
+  mobileButton?: { top: number; right: number; size: number }
+  // text: вместо картинки слово MENU в строке шапки (карта войны)
+  buttonVariant?: 'art' | 'text'
   // Тёмная подложка под меню: нужна на страницах с контентом, на мостике не нужна
   backdrop?: boolean
 }
 
-export function MobileMenu({ sections = SITE_MENU, backdrop = true, tabs = true, tabsClassName }: MobileMenuProps) {
+export function MobileMenu({ sections = SITE_MENU, backdrop = true, tabs = true, tabsClassName, mobileButton, buttonVariant = 'art' }: MobileMenuProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState<string>(sections[0]?.id || '')
@@ -200,48 +204,58 @@ export function MobileMenu({ sections = SITE_MENU, backdrop = true, tabs = true,
       {tabs && <SiteTabs className={tabsClassName} />}
 
       {/* Кнопка меню: на компьютере её заменяют вкладки */}
-      <button
-        onClick={() => setIsMenuOpen(!isMenuOpen)}
-        className="fixed z-50 transition-transform duration-300 hover:scale-105 active:scale-95 lg:hidden"
-        aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-        style={
-          isMenuOpen
-            ? {
-                top: isMobile ? '90px' : '24px',
-                right: isMobile ? '60px' : '25px',
-                width: isMobile ? '60px' : '80px',
-                height: isMobile ? '60px' : '80px',
-                padding: isMobile ? '8px' : '10px',
-                backgroundImage: `url('/image/menuxbutton.webp')`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                backgroundRepeat: 'no-repeat',
-                backgroundColor: 'transparent',
-                border: 'none',
-                cursor: `url('/images/handarrow.png') 0 0, pointer`,
-              }
-            : {
-                top: isMobile ? '16px' : '24px',
-                right: isMobile ? '16px' : '25px',
-                width: isMobile ? '60px' : '80px',
-                height: isMobile ? '60px' : '80px',
-                padding: isMobile ? '8px' : '10px',
-                backgroundImage: `url('/image/menubutton.webp')`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                backgroundRepeat: 'no-repeat',
-                backgroundColor: 'transparent',
-                border: 'none',
-                cursor: 'pointer',
-              }
-        }
-      />
+      {buttonVariant === 'text' && !isMenuOpen ? (
+        <button
+          onClick={() => setIsMenuOpen(true)}
+          aria-label="Open menu"
+          className="fixed right-0 top-0 z-50 h-11 px-4 font-mono text-[11px] tracking-[0.25em] text-white/80 lg:hidden"
+        >
+          MENU
+        </button>
+      ) : (
+        <button
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          className={`fixed transition-transform duration-300 hover:scale-105 active:scale-95 lg:hidden ${isMenuOpen ? 'z-[61]' : 'z-50'}`}
+          aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+          style={
+            isMenuOpen
+              ? {
+                  top: isMobile ? '90px' : '24px',
+                  right: isMobile ? '60px' : '25px',
+                  width: isMobile ? '60px' : '80px',
+                  height: isMobile ? '60px' : '80px',
+                  padding: isMobile ? '8px' : '10px',
+                  backgroundImage: `url('/image/menuxbutton.webp')`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                  backgroundRepeat: 'no-repeat',
+                  backgroundColor: 'transparent',
+                  border: 'none',
+                  cursor: `url('/images/handarrow.png') 0 0, pointer`,
+                }
+              : {
+                  top: mobileButton ? `${mobileButton.top}px` : isMobile ? '16px' : '24px',
+                  right: mobileButton ? `${mobileButton.right}px` : isMobile ? '16px' : '25px',
+                  width: mobileButton ? `${mobileButton.size}px` : isMobile ? '60px' : '80px',
+                  height: mobileButton ? `${mobileButton.size}px` : isMobile ? '60px' : '80px',
+                  padding: isMobile ? '8px' : '10px',
+                  backgroundImage: `url('/image/menubutton.webp')`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                  backgroundRepeat: 'no-repeat',
+                  backgroundColor: 'transparent',
+                  border: 'none',
+                  cursor: 'pointer',
+                }
+          }
+        />
+      )}
 
       {/* Full Screen Menu */}
       {isMenuOpen && (
         <div 
           ref={menuRef}
-          className="fixed inset-0 z-[45]"
+          className="fixed inset-0 z-[60]"
           style={{
             backgroundImage: backgroundLoaded ? `url(${backgroundImageUrl})` : 'none',
             backgroundColor: !backgroundLoaded ? '#000' : backdrop ? 'rgba(5, 5, 8, 0.94)' : 'transparent',

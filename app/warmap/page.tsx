@@ -1,6 +1,6 @@
 // Карта войны: готовая сборка из site/war_map/v2 лежит в public/warmap и показывается целиком.
 // Прогресс игрока хранится на устройстве (localStorage), входа нет.
-import { SiteTabs } from '@/components/ui/mobile-menu'
+import { MobileMenu, SiteTabs } from '@/components/ui/mobile-menu'
 
 export default function WarMapPage() {
   return (
@@ -11,12 +11,7 @@ export default function WarMapPage() {
           <img src="/brand/astro-wordmark-white.png" alt="ASTRO" className="h-4 w-auto" />
         </a>
         <SiteTabs variant="inline" />
-        <a
-          href="/cargobay"
-          className="font-mono text-[11px] tracking-[0.25em] text-white/70 transition-colors hover:text-white lg:hidden"
-        >
-          PRODUCTS
-        </a>
+        <MobileMenu tabs={false} buttonVariant="text" />
       </header>
       <iframe src="/warmap/map.html" title="ASTRO · The War Map" className="min-h-0 w-full flex-1 border-0" />
     </main>
