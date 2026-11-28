@@ -7,10 +7,28 @@ import { MobileMenu } from '@/components/ui/mobile-menu'
 import { SectionLinks, CARDS_TILE, WAR_MAP_TILE } from '@/components/section-links'
 import { HOUSES } from '@/lib/houses'
 
+// какая часть вертикального арта видна на широком экране
+const HOUSE_BG_POSITION: Record<string, string> = {
+  federation: '50% 30%',
+  vorkhan: '50% 28%',
+  mercanti: '50% 22%',
+  vergent: '50% 45%',
+  ophus: '50% 40%',
+}
+
 const thumbOf = (src: string) => encodeURI(src.replace('/cards/', '/cards/thumb/'))
 
 export default function HousesPage() {
   const [activeId, setActiveId] = useState(HOUSES[0].id)
+  // фон мира Дома грузим, когда Дом открыли; остальные докачиваем чуть позже, чтобы переключение было без паузы
+  const [bgReady, setBgReady] = useState<string[]>([HOUSES[0].id])
+  useEffect(() => {
+    setBgReady((r) => (r.includes(activeId) ? r : [...r, activeId]))
+  }, [activeId])
+  useEffect(() => {
+    const t = setTimeout(() => setBgReady(HOUSES.map((h) => h.id)), 3000)
+    return () => clearTimeout(t)
+  }, [])
 
   // Адрес вида /houses#vorkhan открывает сразу нужный Дом
   useEffect(() => {
@@ -40,6 +58,20 @@ export default function HousesPage() {
   return (
     <main className="min-h-screen bg-[#050508] text-white">
       <style>{`@keyframes houseIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }`}</style>
+      {/* Фон: мир выбранного Дома (канонный арт трейлера), затемнён, чтобы текст читался */}
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+        {HOUSES.filter((h) => bgReady.includes(h.id)).map((h) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={h.id}
+            src={`/houses/bg/${h.id}.webp`}
+            alt=""
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${h.id === activeId ? 'opacity-100' : 'opacity-0'}`}
+            style={{ objectPosition: HOUSE_BG_POSITION[h.id] }}
+          />
+        ))}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#050508]/70 via-[#050508]/72 to-[#050508]/90" />
+      </div>
       <MobileMenu />
       <Link
         href="/"
@@ -51,7 +83,7 @@ export default function HousesPage() {
       </Link>
 
       {/* Заголовок */}
-      <div className="relative overflow-hidden px-4 pb-8 pt-28 text-center md:pb-12 md:pt-36">
+      <div className="relative z-10 overflow-hidden px-4 pb-8 pt-28 text-center md:pb-12 md:pt-36">
         <div
           className="pointer-events-none absolute inset-0 transition-[background] duration-700"
           style={{ background: `radial-gradient(ellipse at top, ${house.color}26 0%, transparent 65%)` }}
@@ -66,7 +98,7 @@ export default function HousesPage() {
       </div>
 
       {/* Выбор Дома */}
-      <div id="house-tabs" role="tablist" aria-label="Houses" className="mx-auto grid max-w-4xl scroll-mt-24 grid-cols-5 gap-2 px-3 md:gap-4 md:px-8">
+      <div id="house-tabs" role="tablist" aria-label="Houses" className="relative z-10 mx-auto grid max-w-4xl scroll-mt-24 grid-cols-5 gap-2 px-3 md:gap-4 md:px-8">
         {HOUSES.map((h) => {
           const on = h.id === activeId
           return (
@@ -98,7 +130,7 @@ export default function HousesPage() {
         id="house-panel"
         role="tabpanel"
         key={house.id}
-        className="mx-auto max-w-6xl px-4 py-10 md:px-8 md:py-16"
+        className="relative z-10 mx-auto max-w-6xl px-4 py-10 md:px-8 md:py-16"
         style={{ animation: 'houseIn 0.45s ease-out both' }}
       >
         <div className="grid items-center gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
@@ -173,8 +205,10 @@ export default function HousesPage() {
         </div>
       </section>
 
-      <SectionLinks tiles={[CARDS_TILE, WAR_MAP_TILE]} kicker="KEEP EXPLORING" />
-      <div className="h-10" aria-hidden="true" />
+      <div className="relative z-10 bg-[#050508]">
+        <SectionLinks tiles={[CARDS_TILE, WAR_MAP_TILE]} kicker="KEEP EXPLORING" />
+        <div className="h-10" aria-hidden="true" />
+      </div>
     </main>
   )
 }
