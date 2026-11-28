@@ -145,9 +145,14 @@ export default function HousesPage() {
 
         {/* Карты Дома */}
         <div className="mt-12 md:mt-16">
-          <p className="font-mono text-[11px] tracking-[0.3em]" style={{ color: house.color }}>
-            CARDS OF THIS HOUSE
-          </p>
+          <div className="flex items-baseline justify-between gap-4">
+            <p className="font-mono text-[11px] tracking-[0.3em]" style={{ color: house.color }}>
+              CARDS OF THIS HOUSE
+            </p>
+            <Link href={`/cards?house=${house.id}`} className="text-xs text-white/60 underline underline-offset-4 hover:text-white">
+              Open in Cards
+            </Link>
+          </div>
           <div className="mt-5 grid grid-cols-3 gap-3 md:grid-cols-5 md:gap-5">
             {house.cards.map((c) => (
               <Link key={c.id} href={`/cards?card=${c.id}`} className="group block">

@@ -8,6 +8,7 @@ import { MobileMenu } from "@/components/ui/mobile-menu"
 import Link from "next/link"
 import { SectionLinks, WAR_MAP_TILE } from "@/components/section-links"
 import { LazyVideo } from "@/components/ui/lazy-video"
+import { HOUSES } from "@/lib/houses"
 import { ArrowLeft, Search, Sparkles, Zap, Globe, User, Rocket, Star, X, ChevronDown } from 'lucide-react';
 
 // --- ТИПЫ ДАННЫХ ---
@@ -42,6 +43,10 @@ const RARITIES = [
   { id: 'epic', name: 'EPIC', color: '#9945ff' },
   { id: 'legendary', name: 'LEGENDARY', color: '#ff6b35' },
 ];
+
+// Дом карты: только карты с чёткой принадлежностью по канону (те же, что на странице Домов)
+const HOUSE_OF_CARD: Record<number, string> = {};
+HOUSES.forEach(h => h.cards.forEach(c => { HOUSE_OF_CARD[c.id] = h.id; }));
 
 // --- ВСЕ ДАННЫЕ КАРТ ---
 const cardsData: Card[] = [
@@ -440,6 +445,10 @@ function CardsPageContent() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState(categoryFromUrl || 'all');
   const [selectedRarity, setSelectedRarity] = useState('all');
+  // ссылка вида /cards?house=vorkhan сразу показывает карты Дома
+  const houseFromUrl = searchParams.get('house');
+  const [selectedHouse, setSelectedHouse] = useState(HOUSES.some(h => h.id === houseFromUrl) ? (houseFromUrl as string) : 'all');
+  const activeHouse = HOUSES.find(h => h.id === selectedHouse);
   const [sortBy, setSortBy] = useState('name');
   const [visibleCards, setVisibleCards] = useState(12);
   // ссылка вида /cards?card=36 сразу открывает карту (так ведут карты со страницы Домов)
@@ -453,7 +462,8 @@ function CardsPageContent() {
       const matchesSearch = card.name.toLowerCase().includes(searchTerm.toLowerCase());
       const matchesCategory = selectedCategory === 'all' || card.category === selectedCategory;
       const matchesRarity = selectedRarity === 'all' || card.rarity === selectedRarity;
-      return matchesSearch && matchesCategory && matchesRarity;
+      const matchesHouse = selectedHouse === 'all' || HOUSE_OF_CARD[card.id] === selectedHouse;
+      return matchesSearch && matchesCategory && matchesRarity && matchesHouse;
     })
     .sort((a, b) => {
       switch (sortBy) {
@@ -488,7 +498,7 @@ function CardsPageContent() {
   // Reset visible cards on filter change
   useEffect(() => {
     setVisibleCards(12);
-  }, [searchTerm, selectedCategory, selectedRarity, sortBy]);
+  }, [searchTerm, selectedCategory, selectedRarity, selectedHouse, sortBy]);
 
   // Get counts for each category
   const getCategoryCount = (categoryId: string) => {
@@ -564,6 +574,31 @@ function CardsPageContent() {
             ))}
           </div>
 
+          {/* Фильтр по Домам: повторное нажатие снимает выбор */}
+          <div className="mb-4 flex items-center justify-center gap-2 md:gap-3">
+            <span className="font-mono text-[10px] tracking-[0.25em] text-white/50">HOUSE</span>
+            {HOUSES.map(h => {
+              const on = selectedHouse === h.id;
+              return (
+                <button
+                  key={h.id}
+                  type="button"
+                  aria-pressed={on}
+                  aria-label={`House ${h.name}`}
+                  onClick={() => setSelectedHouse(on ? 'all' : h.id)}
+                  className={`flex items-center gap-2 rounded-full border bg-black p-1 transition-all duration-300 md:pr-3 ${on ? '' : 'border-white/10 opacity-70 hover:opacity-100'}`}
+                  style={on ? { borderColor: h.color, boxShadow: `0 0 12px ${h.color}55` } : undefined}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/houses/${h.id}.webp`} alt="" className="h-8 w-8 rounded-full object-contain" />
+                  <span className="hidden font-mono text-[11px] tracking-[0.12em] md:inline" style={{ color: on ? h.color : 'rgba(255,255,255,0.7)' }}>
+                    {h.name.toUpperCase()}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
           <div className="flex flex-col md:flex-row items-center gap-3">
             <div className="relative flex-1 max-w-md w-full">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-white/40" />
@@ -613,6 +648,11 @@ function CardsPageContent() {
           <p className="text-sm text-white/40">
             Showing {displayedCards.length} of {filteredCards.length} cards
           </p>
+          {activeHouse && (
+            <Link href={`/houses#${activeHouse.id}`} className="text-sm underline underline-offset-4" style={{ color: activeHouse.color }}>
+              Who are {activeHouse.name}? Read the story
+            </Link>
+          )}
         </div>
 
         {displayedCards.length === 0 ? (
