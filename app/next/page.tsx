@@ -5,15 +5,9 @@ import Link from 'next/link'
 import { MobileMenu } from '@/components/ui/mobile-menu'
 import { ScrollFilm, type FilmPhase } from '@/components/home-film/scroll-film'
 import { LEGAL_LINKS } from '@/lib/site-info'
+import { HOUSES } from '@/lib/houses'
 
 // Пять Домов: герб и имя
-const HOUSES = [
-  { id: 'federation', name: 'Federation', color: '#f4c56a' },
-  { id: 'vorkhan', name: 'Vorkhan', color: '#ff6a4d' },
-  { id: 'mercanti', name: 'Mercanti', color: '#e7b0ff' },
-  { id: 'vergent', name: 'Vergent', color: '#7be38b' },
-  { id: 'ophus', name: 'Ophus', color: '#7fd4ff' },
-]
 
 export default function NextHome() {
   const [phase, setPhase] = useState<FilmPhase>('dark')
@@ -50,19 +44,21 @@ export default function NextHome() {
         <div className="mx-auto max-w-7xl">
           <p className="mb-4 font-mono text-[11px] tracking-[0.4em] text-[#f4c56a]">THE FIVE HOUSES</p>
           <h2 className="film-display max-w-[16ch] text-4xl leading-[0.95] md:text-6xl">Five Houses. One war.</h2>
-          <p className="mt-5 max-w-md text-base text-white/70">Pick a House and swear your cards to it on the War Map.</p>
+          <p className="mt-5 max-w-md text-base text-white/70">Tap a House to read who they are. Then swear your cards to it on the War Map.</p>
           <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-5">
             {HOUSES.map((h) => (
-              <div
+              <Link
                 key={h.id}
-                className="rounded-3xl border border-white/10 bg-black p-5 text-center last:col-span-2 md:last:col-span-1"
+                href={`/houses#${h.id}`}
+                className="rounded-3xl border border-white/10 bg-black p-5 text-center transition-colors duration-300 last:col-span-2 hover:border-white/40 md:last:col-span-1"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/houses/${h.id}.webp`} alt={`House ${h.name} emblem`} loading="lazy" className="mx-auto aspect-square w-full max-w-[220px] object-contain" />
                 <h3 className="film-display mt-3 text-xl" style={{ color: h.color }}>
                   {h.name}
                 </h3>
-              </div>
+                <span className="mt-1 block font-mono text-[10px] tracking-[0.2em] text-white/55">READ THE STORY</span>
+              </Link>
             ))}
           </div>
         </div>

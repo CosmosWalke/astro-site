@@ -10,6 +10,7 @@ import { VoidAstroCycle } from '@/components/VoidAstroCycle'
 import { ComicSection } from '@/components/comic-section'
 import { CardsSection } from '@/components/CardsSection'
 import { MapSection } from '@/components/MapSection'
+import { HousesStrip } from '@/components/houses-strip'
 import { Footer } from '@/components/footer'
 import { ScrollProgress } from '@/components/ScrollProgress'
 
@@ -261,6 +262,11 @@ export default function Home() {
           {/* Секция - Void & Astro Cycle */}
           <div id="void-cycle" className="relative">
             <VoidAstroCycle />
+          </div>
+
+          {/* Пять Домов: вход на страницу Домов */}
+          <div id="houses" className="relative">
+            <HousesStrip />
           </div>
 
           {/* World/Map Section - прямой переход от VoidAstroCycle */}

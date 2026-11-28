@@ -442,7 +442,9 @@ function CardsPageContent() {
   const [selectedRarity, setSelectedRarity] = useState('all');
   const [sortBy, setSortBy] = useState('name');
   const [visibleCards, setVisibleCards] = useState(12);
-  const [selectedCard, setSelectedCard] = useState<Card | null>(null);
+  // ссылка вида /cards?card=36 сразу открывает карту (так ведут карты со страницы Домов)
+  const cardFromUrl = searchParams.get('card');
+  const [selectedCard, setSelectedCard] = useState<Card | null>(() => cardsData.find(c => String(c.id) === cardFromUrl) || null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
 
   // Фильтрация и сортировка
