@@ -6,6 +6,7 @@ export const metadata: Metadata = pageMeta({
   description:
     'Five Houses fight for one world. Swear your cards to a House and watch the front move on the ASTRO War Map.',
   path: '/warmap',
+  image: 'warmap.jpg',
   index: false,
 })
 

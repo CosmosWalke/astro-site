@@ -6,7 +6,7 @@ export const metadata: Metadata = pageMeta({
   description:
     'Federation, Vorkhan, Mercanti, Vergent, Ophus. Five Houses fight over Astro. Read who they are and pick your side.',
   path: '/houses',
-  image: 'default.jpg',
+  image: 'houses.jpg',
 })
 
 export default function HousesLayout({ children }: { children: React.ReactNode }) {
