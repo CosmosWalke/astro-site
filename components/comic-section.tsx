@@ -13,7 +13,7 @@ export function ComicSection() {
   const flairLeftRef = useRef<HTMLImageElement>(null)
   const flairRightRef = useRef<HTMLImageElement>(null)
 
-  const comicUrl = "https://heyzine.com/flip-book/d2e1bcc5d9.html#page/1"
+  const comicUrl = "/comic"
 
   const panels = [
     { title: 'Page 1: The Void', img: '/image/comi1.webp', large: true },
@@ -220,8 +220,6 @@ export function ComicSection() {
             <a
               key={i}
               href={comicUrl}
-              target="_blank"
-              rel="noopener noreferrer"
               className="group cursor-pointer overflow-hidden block"
               style={{ 
                 border: '3px solid hsl(188, 9%, 17%)',
@@ -272,8 +270,6 @@ export function ComicSection() {
         {/* Footer */}
         <a
           href={comicUrl}
-          target="_blank"
-          rel="noopener noreferrer"
           className="block"
         >
           <div 

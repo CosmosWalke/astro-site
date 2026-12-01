@@ -82,10 +82,8 @@ export default function NextHome() {
               <p className="mt-2 text-sm text-white/70">Five Houses, one planet.</p>
             </div>
           </Link>
-          <a
-            href="https://heyzine.com/flip-book/d2e1bcc5d9.html#page/1"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/comic"
             className="group relative block overflow-hidden rounded-3xl border border-white/10"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -94,7 +92,7 @@ export default function NextHome() {
               <h3 className="film-display text-3xl md:text-4xl">The Comic</h3>
               <p className="mt-2 text-sm text-white/70">Read Issue One.</p>
             </div>
-          </a>
+          </Link>
         </div>
       </section>
 

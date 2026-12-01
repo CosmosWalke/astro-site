@@ -19,7 +19,7 @@ export const SITE_MENU: MenuSection[] = [
   { label: 'CARDS', href: '/cards', id: 'cards', isPage: true },
   { label: 'HOUSES', href: '/houses', id: 'houses', isPage: true },
   { label: 'WAR MAP', href: '/warmap', id: 'warmap', isPage: true },
-  { label: 'COMIC', href: 'https://heyzine.com/flip-book/d2e1bcc5d9.html#page/1', id: 'comic', external: true },
+  { label: 'COMIC', href: '/comic', id: 'comic', isPage: true },
   { label: 'ABOUT', href: '/about', id: 'about', isPage: true },
   { label: 'COMMUNITY', href: '/community', id: 'community', isPage: true },
 ]
