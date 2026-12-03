@@ -4,8 +4,8 @@
 export const SITE_INFO = {
   company: 'ASTRO Universe',
   email: 'support@astrouniverses.com',
-  termsVersion: '2026-11',
-  updated: 'November 10, 2026',
+  termsVersion: '2026-12',
+  updated: 'December 3, 2026',
   law: 'the State of California, USA',
 } as const
 
