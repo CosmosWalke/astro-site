@@ -86,12 +86,12 @@ export function EchoOrigin() {
          In the farthest reaches of the cosmos, where stardust weaves the fabric of fate, a galaxy stands on the edge of revelation. Ancient civilizations, cloaked for eons in cosmic mystery, stir from their slumber, their secrets echoing across time and space. From the depths of the abyss, the black void awakens an unstoppable force threatening to devour all light, all life. As darkness rises, so too do champions. Astronauts, alien dynasties, and starborn warriors from every corner of the universe unite under a single banner driven by prophecy, bound by destiny. Their quest: to unearth the lost truths of the stars… before the stars themselves are lost forever. This is the legend of Astro - a universe of endless wonder, ancient power, and cosmic peril… where every journey begins with a spark, and ends among the stars.
         </p>
 
-        {/* Кнопка EXPLORE LORE */}
+        {/* Кнопка: к пяти Домам */}
         <div ref={buttonRef} className="flex justify-center md:justify-start">
-          <Link href="/lore">
+          <Link href="/houses">
             <button className="group relative px-6 py-2.5 md:px-8 md:py-3 bg-transparent border-2 border-[#00d4ff] text-[#00d4ff] font-mono text-sm md:text-base tracking-wider rounded-lg overflow-hidden transition-all duration-300 hover:bg-[#00d4ff] hover:text-black hover:shadow-[0_0_20px_rgba(0,212,255,0.5)]">
               <span className="relative z-10 flex items-center justify-center gap-2">
-                EXPLORE LORE
+                MEET THE FIVE HOUSES
                 <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>

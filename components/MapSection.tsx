@@ -239,29 +239,6 @@ export function MapSection() {
 
           {/* ПАНЕЛЬ С ОПИСАНИЕМ И КНОПКОЙ */}
           <div className="w-full lg:w-80 space-y-4">
-            {/* КНОПКА EXPLORE MAP */}
-            <a 
-              href="/galaxy-map-demo"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block w-full"
-            >
-              <button className="w-full py-3 bg-gradient-to-r from-[#00d4ff]/10 to-[#ff006e]/10 border border-[#00d4ff] rounded-lg hover:shadow-[0_0_25px_rgba(0,212,255,0.4)] transition-all duration-300 group">
-                <span className="flex items-center justify-center gap-2">
-                  <svg className="w-4 h-4 text-[#00d4ff]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  <TextScramble 
-                    text="EXPLORE MAP" 
-                    className="text-xs font-mono font-bold tracking-wider text-[#00d4ff] leading-none" 
-                  />
-                  <svg className="w-4 h-4 text-[#00d4ff] group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </span>
-              </button>
-            </a>
-
             {/* Переход на карту войны */}
             <a 
               href="/warmap"
