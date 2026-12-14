@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { LazyVideo } from '@/components/ui/lazy-video'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
@@ -230,14 +231,7 @@ useEffect(() => {
                   boxShadow: `0 0 30px ${adaptiveCardColors[mobileCardIndex].glow}`,
                 }}
               >
-                <video
-                  src={adaptiveCardColors[mobileCardIndex].video}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="w-full h-full object-cover"
-                />
+                <LazyVideo src={adaptiveCardColors[mobileCardIndex].video} className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#050508] via-[#050508]/40 to-transparent" />
                 
                 <div 
@@ -355,14 +349,7 @@ useEffect(() => {
                     }}
                   >
                     {isActive ? (
-                      <video
-                        src={cardColor.video}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="w-full h-full object-cover"
-                      />
+                      <LazyVideo src={cardColor.video} className="w-full h-full object-cover" />
                     ) : (
                       <img
                         src={cardColor.image}

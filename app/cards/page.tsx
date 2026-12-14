@@ -4,6 +4,11 @@
 import React, { useState, useEffect, useCallback, useRef, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { MobileMenu } from "@/components/ui/mobile-menu"
+import Link from "next/link"
+import { SectionLinks, WAR_MAP_TILE } from "@/components/section-links"
+import { LazyVideo } from "@/components/ui/lazy-video"
+import { HOUSES } from "@/lib/houses"
 import { ArrowLeft, Search, Sparkles, Zap, Globe, User, Rocket, Star, X, ChevronDown } from 'lucide-react';
 
 // --- ТИПЫ ДАННЫХ ---
@@ -38,6 +43,10 @@ const RARITIES = [
   { id: 'epic', name: 'EPIC', color: '#9945ff' },
   { id: 'legendary', name: 'LEGENDARY', color: '#ff6b35' },
 ];
+
+// Дом карты: только карты с чёткой принадлежностью по канону (те же, что на странице Домов)
+const HOUSE_OF_CARD: Record<number, string> = {};
+HOUSES.forEach(h => h.cards.forEach(c => { HOUSE_OF_CARD[c.id] = h.id; }));
 
 // --- ВСЕ ДАННЫЕ КАРТ ---
 const cardsData: Card[] = [
@@ -134,7 +143,7 @@ const cardsData: Card[] = [
   // ==================== SHIPS ====================
   { id: 101, name: "Hyperions Veil", category: "SHIPS", type: "starship", rarity: "common", faction: "", power: 58, cost: 32, description: "A stealth reconnaissance vessel.", img: "/cards/ships/COMMON-Hyperions Veil.webp", imgh: "/cards/back/COMMON-Hyperions Veil.webp" },
   { id: 102, name: "Nova Striker", category: "SHIPS", type: "starship", rarity: "common", faction: "", power: 60, cost: 55, description: "Fast attack fighter.", img: "/cards/ships/COMMON-Nova Striker.webp", imgh: "/cards/back/COMMON-Nova Striker.webp" },
-  { id: 103, name: "Aurora's Grace", category: "SHIPS", type: "starship", rarity: "common", faction: "", power: 41, cost: 46, description: "An elegant diplomatic vessel.", img: "/cards/ships/COMMON-Auroras Grace.webp", imgh: "/cards/back/COMMON-Auroras Grace.webp" },
+  { id: 103, name: "Aurora's Grace", category: "SHIPS", type: "starship", rarity: "common", faction: "", power: 41, cost: 46, description: "An elegant diplomatic vessel.", img: "/cards/ships/COMMON-Auroras grace.webp", imgh: "/cards/back/COMMON-Auroras Grace.webp" },
   { id: 104, name: "Infinity Spear", category: "SHIPS", type: "starship", rarity: "common", faction: "", power: 50, cost: 42, description: "Precision strike craft.", img: "/cards/ships/COMMON-Infinity Spear.webp", imgh: "/cards/back/COMMON-Infinity Spear.webp" },
   { id: 105, name: "The Shadow Corsair", category: "SHIPS", type: "starship", rarity: "common", faction: "", power: 30, cost: 52, description: "Pirate vessel of the void.", img: "/cards/ships/COMMON-The Shadow Corsair.webp", imgh: "/cards/back/COMMON-The Shadow Corsair.webp" },
   { id: 106, name: "Doombringer Mk-X", category: "SHIPS", type: "starship", rarity: "common", faction: "", power: 59, cost: 30, description: "Heavy artillery platform.", img: "/cards/ships/COMMON-Doombringer Mk-X.webp", imgh: "/cards/back/COMMON-Doombringer Mk-X.webp" },
@@ -162,11 +171,20 @@ const cardsData: Card[] = [
   { id: 96, name: "Whispering Ghost", category: "SHIPS", type: "starship", rarity: "legendary", faction: "", power: 92, cost: 87, description: "A stealth vessel of legend.", img: "/cards/ships/LEGENDARY-Whispering Ghost.webp", imgh: "/cards/back/LEGENDARY-Whispering Ghost.webp", vid: "/video/ships/FLFKJ_00001_p87_tpxuh_1758539458.mp4" },
 ];
 
+// В сетке карта показана маленькой: берём копию 540 px по ширине из /cards/thumb, полную оставляем для больших экранов и окна карты.
+// В именах файлов есть пробелы, поэтому для srcSet адрес кодируется.
+const thumbOf = (src: string) => src.replace('/cards/', '/cards/thumb/');
+const gridSrcSet = (src: string, fullWidth: number) => `${encodeURI(thumbOf(src))} 540w, ${encodeURI(src)} ${fullWidth}w`;
+const GRID_SIZES = '(min-width: 768px) 30vw, 45vw';
+
 // --- КОМПОНЕНТ КАРТОЧКИ С 3D ПЕРЕВОРОТОМ ---
 const FlipCard = ({ card, onCardClick }: { card: Card; onCardClick: (card: Card) => void }) => {
   const [isFlipped, setIsFlipped] = useState(false);
+  // оборот весит около 350 КБ: грузим его, когда карту тронули, а не у всех карт сразу
+  const [backWanted, setBackWanted] = useState(false);
 
   const handleCardClick = () => {
+    setBackWanted(true);
     setIsFlipped(!isFlipped);
   };
 
@@ -200,6 +218,8 @@ const FlipCard = ({ card, onCardClick }: { card: Card; onCardClick: (card: Card)
     <div 
       className="relative w-full cursor-pointer group perspective-1000"
       onClick={handleCardClick}
+      onPointerEnter={() => setBackWanted(true)}
+      onTouchStart={() => setBackWanted(true)}
     >
       <div className={`relative transition-all duration-500 transform-3d preserve-3d ${isFlipped ? 'rotate-y-180' : ''}`}>
         
@@ -207,18 +227,21 @@ const FlipCard = ({ card, onCardClick }: { card: Card; onCardClick: (card: Card)
         <div className={`backface-hidden w-full rounded-xl overflow-hidden bg-gradient-to-b ${styles.bg} border-2 ${styles.border} shadow-xl ${styles.glow}`}>
           <div className="aspect-[3/4] relative">
             {card.vid ? (
-              <video
+              // ролик качается и играет, только пока карта на экране; до этого видна картинка карты
+              <LazyVideo
                 src={card.vid}
-                autoPlay
-                muted
-                loop
-                playsInline
+                poster={encodeURI(thumbOf(card.img))}
+                rootMargin="0px"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
             ) : (
               <img 
-                src={card.img} 
+                src={thumbOf(card.img)}
+                srcSet={gridSrcSet(card.img, 647)}
+                sizes={GRID_SIZES}
                 alt={card.name}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
             )}
@@ -233,8 +256,9 @@ const FlipCard = ({ card, onCardClick }: { card: Card; onCardClick: (card: Card)
             
             <div className="absolute bottom-0 left-0 right-0 p-4">
               <div className="flex justify-between gap-2 mb-1.5">
-                <span className="text-xs font-mono text-white/70">⚡ POWER {card.power}</span>
-                <span className="text-xs font-mono text-white/70">❤️ HEALTH {card.cost}</span>
+                {/* на телефоне карта узкая: слова прячем, остаются значок и число, строка не переносится */}
+                <span className="text-xs font-mono text-white/70 whitespace-nowrap">⚡ <span className="hidden md:inline">POWER </span>{card.power}</span>
+                <span className="text-xs font-mono text-white/70 whitespace-nowrap">❤️ <span className="hidden md:inline">HEALTH </span>{card.cost}</span>
               </div>
               <h3 className="text-sm md:text-base font-bold text-white truncate">{card.name}</h3>
             </div>
@@ -244,11 +268,16 @@ const FlipCard = ({ card, onCardClick }: { card: Card; onCardClick: (card: Card)
         {/* ОБРАТНАЯ СТОРОНА */}
         <div className={`absolute inset-0 backface-hidden w-full rounded-xl overflow-hidden bg-gradient-to-br from-gray-900 to-black border-2 ${styles.border} rotate-y-180`}>
           <div className="aspect-[3/4] relative">
-            <img 
-              src={card.imgh} 
-              alt={`${card.name} back`}
-              className="w-full h-full object-cover"
-            />
+            {backWanted && (
+              <img 
+                src={thumbOf(card.imgh)}
+                srcSet={gridSrcSet(card.imgh, 1039)}
+                sizes={GRID_SIZES}
+                alt={`${card.name} back`}
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
+            )}
             
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
             
@@ -416,9 +445,15 @@ function CardsPageContent() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState(categoryFromUrl || 'all');
   const [selectedRarity, setSelectedRarity] = useState('all');
+  // ссылка вида /cards?house=vorkhan сразу показывает карты Дома
+  const houseFromUrl = searchParams.get('house');
+  const [selectedHouse, setSelectedHouse] = useState(HOUSES.some(h => h.id === houseFromUrl) ? (houseFromUrl as string) : 'all');
+  const activeHouse = HOUSES.find(h => h.id === selectedHouse);
   const [sortBy, setSortBy] = useState('name');
   const [visibleCards, setVisibleCards] = useState(12);
-  const [selectedCard, setSelectedCard] = useState<Card | null>(null);
+  // ссылка вида /cards?card=36 сразу открывает карту (так ведут карты со страницы Домов)
+  const cardFromUrl = searchParams.get('card');
+  const [selectedCard, setSelectedCard] = useState<Card | null>(() => cardsData.find(c => String(c.id) === cardFromUrl) || null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
 
   // Фильтрация и сортировка
@@ -427,7 +462,8 @@ function CardsPageContent() {
       const matchesSearch = card.name.toLowerCase().includes(searchTerm.toLowerCase());
       const matchesCategory = selectedCategory === 'all' || card.category === selectedCategory;
       const matchesRarity = selectedRarity === 'all' || card.rarity === selectedRarity;
-      return matchesSearch && matchesCategory && matchesRarity;
+      const matchesHouse = selectedHouse === 'all' || HOUSE_OF_CARD[card.id] === selectedHouse;
+      return matchesSearch && matchesCategory && matchesRarity && matchesHouse;
     })
     .sort((a, b) => {
       switch (sortBy) {
@@ -462,7 +498,7 @@ function CardsPageContent() {
   // Reset visible cards on filter change
   useEffect(() => {
     setVisibleCards(12);
-  }, [searchTerm, selectedCategory, selectedRarity, sortBy]);
+  }, [searchTerm, selectedCategory, selectedRarity, selectedHouse, sortBy]);
 
   // Get counts for each category
   const getCategoryCount = (categoryId: string) => {
@@ -477,6 +513,7 @@ function CardsPageContent() {
 
   return (
     <main className="bg-black text-white min-h-screen">
+      <MobileMenu />
       {/* Hero Section */}
       <div className="relative h-[40vh] md:h-[50vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
@@ -500,6 +537,16 @@ function CardsPageContent() {
             <p className="text-white/70 max-w-2xl mx-auto text-sm md:text-base">
               Collect legendary cards featuring your favorite characters, ships, and worlds from the Astro universe.
             </p>
+            {/* Переходы видны сразу: низ страницы далеко, под всей коллекцией */}
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/warmap"
+                className="rounded-full bg-[#00d4ff] px-5 py-2.5 text-sm font-bold tracking-wide text-black transition-colors duration-300 hover:bg-white"
+              >
+                Open the War Map
+              </Link>
+            </div>
+            <p className="mt-3 text-xs text-white/50">Your cards fight on the War Map. Swear a card to a House.</p>
           </motion.div>
         </div>
       </div>
@@ -525,6 +572,31 @@ function CardsPageContent() {
                 </span>
               </button>
             ))}
+          </div>
+
+          {/* Фильтр по Домам: повторное нажатие снимает выбор */}
+          <div className="mb-4 flex items-center justify-center gap-2 md:gap-3">
+            <span className="font-mono text-[10px] tracking-[0.25em] text-white/50">HOUSE</span>
+            {HOUSES.map(h => {
+              const on = selectedHouse === h.id;
+              return (
+                <button
+                  key={h.id}
+                  type="button"
+                  aria-pressed={on}
+                  aria-label={`House ${h.name}`}
+                  onClick={() => setSelectedHouse(on ? 'all' : h.id)}
+                  className={`flex items-center gap-2 rounded-full border bg-black p-1 transition-all duration-300 md:pr-3 ${on ? '' : 'border-white/10 opacity-70 hover:opacity-100'}`}
+                  style={on ? { borderColor: h.color, boxShadow: `0 0 12px ${h.color}55` } : undefined}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/houses/${h.id}.webp`} alt="" className="h-8 w-8 rounded-full object-contain" />
+                  <span className="hidden font-mono text-[11px] tracking-[0.12em] md:inline" style={{ color: on ? h.color : 'rgba(255,255,255,0.7)' }}>
+                    {h.name.toUpperCase()}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
           <div className="flex flex-col md:flex-row items-center gap-3">
@@ -576,6 +648,11 @@ function CardsPageContent() {
           <p className="text-sm text-white/40">
             Showing {displayedCards.length} of {filteredCards.length} cards
           </p>
+          {activeHouse && (
+            <Link href={`/houses#${activeHouse.id}`} className="text-sm underline underline-offset-4" style={{ color: activeHouse.color }}>
+              Who are {activeHouse.name}? Read the story
+            </Link>
+          )}
         </div>
 
         {displayedCards.length === 0 ? (
@@ -644,6 +721,11 @@ function CardsPageContent() {
           </div>
         </div>
       </div>
+
+      {/* Куда дальше: карта войны */}
+      <SectionLinks tiles={[WAR_MAP_TILE]} kicker="YOUR CARDS FIGHT ON THE WAR MAP" />
+      {/* место под кнопку Back, чтобы она не лежала на блоке */}
+      <div className="h-16" aria-hidden="true" />
 
       {/* Modal */}
       <AnimatePresence>

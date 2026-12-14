@@ -1,21 +1,79 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 import { gsap } from 'gsap'
 import { TextScramble } from "@/components/ui/text-scramble"
 
-interface MobileMenuProps {
-  sections: Array<{ 
-    label: string; 
-    href: string; 
-    id: string;
-    isPage?: boolean;
-  }>
-  onNavigate: (sectionId: string, isPage?: boolean, href?: string) => void
+interface MenuSection {
+  label: string
+  href: string
+  id: string
+  isPage?: boolean
+  external?: boolean
 }
 
-export function MobileMenu({ sections, onNavigate }: MobileMenuProps) {
+// Единое меню сайта: одно и то же на главной и внутренних страницах
+export const SITE_MENU: MenuSection[] = [
+  { label: 'CARDS', href: '/cards', id: 'cards', isPage: true },
+  { label: 'HOUSES', href: '/houses', id: 'houses', isPage: true },
+  { label: 'WAR MAP', href: '/warmap', id: 'warmap', isPage: true },
+  { label: 'COMIC', href: '/comic', id: 'comic', isPage: true },
+  { label: 'ABOUT', href: '/about', id: 'about', isPage: true },
+  { label: 'COMMUNITY', href: '/community', id: 'community', isPage: true },
+]
+
+// Вкладки разделов для компьютера: видны сразу, без клика. На телефоне их заменяет кнопка меню.
+// floating: плавает по центру сверху поверх страницы; inline: встаёт в строку готовой шапки.
+export function SiteTabs({ variant = 'floating', className = '' }: { variant?: 'floating' | 'inline'; className?: string }) {
+  const pathname = usePathname()
+  const shell =
+    variant === 'floating'
+      ? 'fixed left-1/2 top-6 z-50 -translate-x-1/2 rounded-full border border-white/15 bg-black/55 px-2 backdrop-blur-md'
+      : ''
+  return (
+    <nav aria-label="Site sections" className={`hidden lg:flex items-center gap-1 ${shell} ${className}`}>
+      {SITE_MENU.map((item) => {
+        const isActive = !item.external && (pathname === item.href || pathname?.startsWith(item.href + '/'))
+        return (
+          <a
+            key={item.id}
+            href={item.href}
+            {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            aria-current={isActive ? 'page' : undefined}
+            className={`group relative whitespace-nowrap px-4 py-2.5 font-mono text-[11px] tracking-[0.22em] transition-colors duration-300 ${
+              isActive ? 'text-[#00d4ff]' : 'text-white/75 hover:text-white'
+            }`}
+          >
+            {item.label}
+            <span
+              className={`absolute bottom-1 left-1/2 h-px -translate-x-1/2 bg-[#00d4ff] transition-all duration-300 ${
+                isActive ? 'w-[calc(100%-2rem)]' : 'w-0 group-hover:w-[calc(100%-2rem)]'
+              }`}
+            />
+          </a>
+        )
+      })}
+    </nav>
+  )
+}
+
+interface MobileMenuProps {
+  sections?: MenuSection[]
+  // Вкладки наверху на компьютере (на вступлении новой главной выключаются до конца фильма)
+  tabs?: boolean
+  // Поправка положения вкладок под шапку конкретной страницы
+  tabsClassName?: string
+  // Кнопка меню на телефоне: своё место и размер там, где верх экрана занят кнопками страницы
+  mobileButton?: { top: number; right: number; size: number }
+  // text: вместо картинки слово MENU в строке шапки (карта войны)
+  buttonVariant?: 'art' | 'text'
+  // Тёмная подложка под меню: нужна на страницах с контентом, на мостике не нужна
+  backdrop?: boolean
+}
+
+export function MobileMenu({ sections = SITE_MENU, backdrop = true, tabs = true, tabsClassName, mobileButton, buttonVariant = 'art' }: MobileMenuProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState<string>(sections[0]?.id || '')
@@ -126,78 +184,74 @@ export function MobileMenu({ sections, onNavigate }: MobileMenuProps) {
     }
   }, [])
 
-  // Функция навигации
-  const handleNavigate = (sectionId: string, isPage?: boolean, href?: string) => {
-    if (isPage && href) {
-      // Для страниц типа ABOUT и CARGO BAY
-      window.location.href = href
-      // или если используете Next.js router:
-      // router.push(href)
-    } else {
-      // Для обычных секций на странице
-      const element = document.getElementById(sectionId)
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' })
-      }
-    }
-  }
-
   // Процентное позиционирование текста относительно фонового изображения
   const textPosition = isMobile
-    ? { left: '22%', top: '15%' }
-    : { left: '35%', top: '10%' }
+    ? { left: '22%', top: 'max(19%, 156px)' } // ниже кнопки закрытия
+    : { left: '35%', top: '16%' }
 
   // Получаем URL фона
   const backgroundImageUrl = `/image/${isMobile ? 'menu-mobile.webp' : 'menu.webp'}`
 
   return (
     <>
-      {/* Кнопка меню */}
-      <button
-        onClick={() => setIsMenuOpen(!isMenuOpen)}
-        className="fixed z-50 transition-transform duration-300 hover:scale-105 active:scale-95"
-        aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-        style={
-          isMenuOpen
-            ? {
-                top: isMobile ? '90px' : '24px',
-                right: isMobile ? '60px' : '25px',
-                width: isMobile ? '60px' : '80px',
-                height: isMobile ? '60px' : '80px',
-                padding: isMobile ? '8px' : '10px',
-                backgroundImage: `url('/image/menuxbutton.webp')`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                backgroundRepeat: 'no-repeat',
-                backgroundColor: 'transparent',
-                border: 'none',
-                cursor: `url('/images/handarrow.png') 0 0, pointer`,
-              }
-            : {
-                top: isMobile ? '16px' : '24px',
-                right: isMobile ? '16px' : '25px',
-                width: isMobile ? '60px' : '80px',
-                height: isMobile ? '60px' : '80px',
-                padding: isMobile ? '8px' : '10px',
-                backgroundImage: `url('/image/menubutton.webp')`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                backgroundRepeat: 'no-repeat',
-                backgroundColor: 'transparent',
-                border: 'none',
-                cursor: 'pointer',
-              }
-        }
-      />
+      {tabs && <SiteTabs className={tabsClassName} />}
+
+      {/* Кнопка меню: на компьютере её заменяют вкладки */}
+      {buttonVariant === 'text' && !isMenuOpen ? (
+        <button
+          onClick={() => setIsMenuOpen(true)}
+          aria-label="Open menu"
+          className="fixed right-0 top-0 z-50 h-11 px-4 font-mono text-[11px] tracking-[0.25em] text-white/80 lg:hidden"
+        >
+          MENU
+        </button>
+      ) : (
+        <button
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          className={`fixed transition-transform duration-300 hover:scale-105 active:scale-95 lg:hidden ${isMenuOpen ? 'z-[61]' : 'z-50'}`}
+          aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+          style={
+            isMenuOpen
+              ? {
+                  top: isMobile ? '90px' : '24px',
+                  right: isMobile ? '60px' : '25px',
+                  width: isMobile ? '60px' : '80px',
+                  height: isMobile ? '60px' : '80px',
+                  padding: isMobile ? '8px' : '10px',
+                  backgroundImage: `url('/image/menuxbutton.webp')`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                  backgroundRepeat: 'no-repeat',
+                  backgroundColor: 'transparent',
+                  border: 'none',
+                  cursor: `url('/images/handarrow.png') 0 0, pointer`,
+                }
+              : {
+                  top: mobileButton ? `${mobileButton.top}px` : isMobile ? '16px' : '24px',
+                  right: mobileButton ? `${mobileButton.right}px` : isMobile ? '16px' : '25px',
+                  width: mobileButton ? `${mobileButton.size}px` : isMobile ? '60px' : '80px',
+                  height: mobileButton ? `${mobileButton.size}px` : isMobile ? '60px' : '80px',
+                  padding: isMobile ? '8px' : '10px',
+                  backgroundImage: `url('/image/menubutton.webp')`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                  backgroundRepeat: 'no-repeat',
+                  backgroundColor: 'transparent',
+                  border: 'none',
+                  cursor: 'pointer',
+                }
+          }
+        />
+      )}
 
       {/* Full Screen Menu */}
       {isMenuOpen && (
         <div 
           ref={menuRef}
-          className="fixed inset-0 z-40"
+          className="fixed inset-0 z-[60]"
           style={{
             backgroundImage: backgroundLoaded ? `url(${backgroundImageUrl})` : 'none',
-            backgroundColor: !backgroundLoaded ? '#000' : 'transparent',
+            backgroundColor: !backgroundLoaded ? '#000' : backdrop ? 'rgba(5, 5, 8, 0.94)' : 'transparent',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             backgroundRepeat: 'no-repeat',
@@ -218,22 +272,26 @@ export function MobileMenu({ sections, onNavigate }: MobileMenuProps) {
               transition: 'opacity 0.3s ease-in-out',
             }}
           >
-            <nav className={`flex flex-col items-start ${isMobile ? 'gap-0' : 'gap-2'}`}>
+            <nav className="flex flex-col items-start gap-0">
               {sections.map((section, index) => {
                 return (
                   <a
                     key={section.label}
                     href={section.href}
-                    onClick={(e) => {
-                      e.preventDefault()
-                      onNavigate(section.id)
+                    {...(section.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    onClick={() => setIsMenuOpen(false)}
+                    className={`menu-item group relative px-8 cursor-pointer ${isScrolling ? 'pointer-events-none opacity-50' : ''}`}
+                    style={{
+                      cursor: `url('/images/handarrow.png') 0 0, pointer`,
+                      // шесть пунктов должны помещаться в рамку на любом экране
+                      padding: isMobile ? '0.8vh 2rem' : '1.1vh 2rem',
+                      fontSize: isMobile ? 'clamp(1.6rem, 4.6vh, 2.75rem)' : 'clamp(1.5rem, 5.6vh, 3.75rem)',
+                      lineHeight: 1.1,
                     }}
-                    className={`menu-item group relative py-4 px-8 cursor-pointer ${isScrolling ? 'pointer-events-none opacity-50' : ''}`}
-                    style={{ cursor: `url('/images/handarrow.png') 0 0, pointer` }}
                   >
                     <TextScramble 
                       text={section.label.toUpperCase()} 
-                      className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-wide text-black group-hover:text-[#00d4ff] transition-colors duration-300"
+                      className="font-bold tracking-wide text-black group-hover:text-[#00d4ff] transition-colors duration-300"
                     />
                     
                     {/* Цифры только на ПК */}
@@ -251,7 +309,7 @@ export function MobileMenu({ sections, onNavigate }: MobileMenuProps) {
             <div 
               className={`${isMobile ? 'flex flex-col items-start gap-3' : 'flex flex-wrap justify-start gap-6'} text-sm text-[#6b6b7b]`}
               style={{ 
-                marginTop: isMobile ? '0px' : '40px',
+                marginTop: isMobile ? '1.5vh' : '3vh',
                 left: isMobile ? '10%' : '-50%',
                 position: 'relative'
               }}
@@ -268,31 +326,18 @@ export function MobileMenu({ sections, onNavigate }: MobileMenuProps) {
                 </svg>
                 <span>Instagram</span>
               </a>
-              
-              <a 
-                href="https://t.me/+MvRVE_AG7Iw2NjQx"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsMenuOpen(false)}
-                className="hover:text-[#00d4ff] transition-colors duration-300 flex items-center gap-2 text-black"
-              >
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.212-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.053-.334-.375-.12l-6.87 4.326-2.96-.924c-.64-.2-.652-.64.133-.954l11.566-4.458c.532-.19.996.128.804.938z"/>
-                </svg>
-                <span>Telegram</span>
-              </a>
             </div>
 
             {/* Нижний колонтитул - только на ПК */}
             {!isMobile && (
-              <div className="flex flex-col md:flex-row justify-start items-start gap-4 text-xs font-mono text-[#6b6b7b] mt-16">
+              <div className="flex flex-col md:flex-row justify-start items-start gap-4 text-xs font-mono text-[#6b6b7b] mt-[3vh]">
                 <div className="flex items-center gap-4">
                   <span>hello@astroverse.com</span>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span>PRIVACY POLICY</span>
+                  <a href="/privacy" className="hover:text-[#00d4ff] transition-colors duration-300">PRIVACY POLICY</a>
                   <span>|</span>
-                  <span>TERMS OF SERVICE</span>
+                  <a href="/terms" className="hover:text-[#00d4ff] transition-colors duration-300">TERMS OF SERVICE</a>
                 </div>
               </div>
             )}

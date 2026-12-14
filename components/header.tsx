@@ -6,13 +6,13 @@ import { Menu, X } from 'lucide-react'
 import { TextScramble } from "@/components/ui/text-scramble"
 import { BackToShipButton } from "@/components/ui/back-to-ship-button";
 import AstraButton from "@/components/ui/astra-button";
+import { SITE_MENU, SiteTabs } from "@/components/ui/mobile-menu";
 
 const navItems = [
   { label: 'Universe', href: '#universe' },
   { label: 'Map', href: '#world' },
   { label: 'Cards', href: '#cards' }, 
   { label: 'Comic', href: '#comic' },
-  { label: 'Products', href: '#products' },
 ]
 
 export function Header() {
@@ -259,44 +259,16 @@ export function Header() {
               }}
             />
 
-            <nav className="hidden lg:flex items-center gap-1">
-              {navItems.map((item, index) => {
-                const sectionId = item.href.replace('#', '')
-                const isActive = activeSection === sectionId
-                
-                return (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    onClick={(e) => {
-                      e.preventDefault()
-                      smoothScrollTo(sectionId)
-                    }}
-                    className={`group relative px-6 py-2 text-sm font-medium transition-colors duration-300 ${
-                      isActive 
-                        ? 'text-[#00d4ff]' 
-                        : 'text-[#6b6b7b] hover:text-[#e8e8ec]'
-                    } ${isScrolling ? 'pointer-events-none opacity-50' : ''}`}
-                  >
-                    <span className="relative z-10">{item.label}</span>
-                    <span className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-px bg-[#00d4ff] transition-all duration-300 ${
-                      isActive ? 'w-full' : 'w-0 group-hover:w-full'
-                    }`} />
-                    <span className="absolute -top-1 -right-1 text-[10px] font-mono text-[#00d4ff] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      0{index + 1}
-                    </span>
-                  </a>
-                )
-              })}
-            </nav>
+            {/* на компьютере: общие вкладки сайта, как на всех страницах */}
+            <SiteTabs variant="inline" />
 
             <div className="flex items-center gap-4">
-              <div className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-[#1a1a24]/50 border border-[#2a2a38]">
+              <div className="hidden md:flex lg:hidden xl:flex items-center gap-2 px-3 py-1.5 bg-[#1a1a24]/50 border border-[#2a2a38]">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00d4ff] opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00d4ff]" />
                 </span>
-                <span className="text-xs font-mono text-[#6b6b7b]">
+                <span className="text-xs font-mono text-[#6b6b7b]" suppressHydrationWarning>
                   {keeperCount.toLocaleString()} Keepers Live
                 </span>
               </div>
@@ -339,48 +311,25 @@ export function Header() {
           <div className="absolute inset-0 grid-pattern opacity-20" />
           
           <div className="relative z-10 min-h-full flex flex-col items-center justify-center py-16 px-8">
+            {/* меню ведёт по разделам сайта, как на остальных страницах */}
             <nav className="flex flex-col items-center gap-2 mb-16">
-              {navItems.map((item, index) => {
-                const sectionId = item.href.replace('#', '')
-                const isActive = activeSection === sectionId
-
-                return (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    onClick={(e) => {
-                      e.preventDefault()
-                      smoothScrollTo(sectionId)
-                      setIsMenuOpen(false)
-                    }}
-                    className={`menu-item group relative py-4 px-8 cursor-pointer ${isScrolling ? 'pointer-events-none opacity-50' : ''}`}
-                  >
-                    {isActive ? (
-                      <div className="relative inline-block">
-                        <span 
-                          className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-wide 
-                                     bg-[#39ff14] text-black px-8 py-3 rounded-r-3xl inline-block"
-                        >
-                          {item.label.toUpperCase()}
-                        </span>
-                        <span className="absolute -top-2 -right-2 text-[9px] font-mono bg-black text-[#39ff14] px-2 py-0.5 tracking-[2px] border border-[#39ff14]/50">
-                          PAGE 00{index + 1}
-                        </span>
-                      </div>
-                    ) : (
-                      <TextScramble 
-                        text={item.label.toUpperCase()} 
-                        className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-wide text-white group-hover:text-[#00d4ff] transition-colors duration-300"
-                      />
-                    )}
-
-                    <span className="absolute -left-8 top-1/2 -translate-y-1/2 text-sm font-mono text-[#6b6b7b] group-hover:text-[#00d4ff] transition-colors duration-300">
-                      0{index + 1}
-                    </span>
-                    <span className="absolute -right-16 top-1/2 w-12 h-px bg-[#2a2a38] group-hover:bg-[#00d4ff] group-hover:w-24 transition-all duration-300" />
-                  </a>
-                )
-              })}
+              {SITE_MENU.map((item, index) => (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  onClick={() => setIsMenuOpen(false)}
+                  className="menu-item group relative py-3 px-8 cursor-pointer"
+                >
+                  <TextScramble
+                    text={item.label}
+                    className={`text-3xl md:text-4xl lg:text-5xl font-bold tracking-wide transition-colors duration-300 group-hover:text-[#00d4ff] ${item.id === 'about' ? 'text-[#00d4ff]' : 'text-white'}`}
+                  />
+                  <span className="absolute -left-8 top-1/2 -translate-y-1/2 text-sm font-mono text-[#6b6b7b] group-hover:text-[#00d4ff] transition-colors duration-300">
+                    0{index + 1}
+                  </span>
+                </a>
+              ))}
             </nav>
 
             <div className="flex flex-wrap justify-center gap-6 text-sm text-[#6b6b7b]">
@@ -395,19 +344,6 @@ export function Header() {
                   <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
                 </svg>
                 <span>Instagram</span>
-              </a>
-              
-              <a 
-                href="https://t.me/+MvRVE_AG7Iw2NjQx"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsMenuOpen(false)}
-                className="hover:text-[#00d4ff] transition-colors duration-300 flex items-center gap-2"
-              >
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.212-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.053-.334-.375-.12l-6.87 4.326-2.96-.924c-.64-.2-.652-.64.133-.954l11.566-4.458c.532-.19.996.128.804.938z"/>
-                </svg>
-                <span>Telegram</span>
               </a>
             </div>
 

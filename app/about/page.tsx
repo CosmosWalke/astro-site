@@ -8,9 +8,9 @@ import { HeroStoryCombined } from '@/components/hero-story-combined'
 import { EchoOrigin } from '@/components/EchoOrigin'
 import { VoidAstroCycle } from '@/components/VoidAstroCycle'
 import { ComicSection } from '@/components/comic-section'
-import { ProjectSection } from '@/components/project-section'
 import { CardsSection } from '@/components/CardsSection'
 import { MapSection } from '@/components/MapSection'
+import { HousesStrip } from '@/components/houses-strip'
 import { Footer } from '@/components/footer'
 import { ScrollProgress } from '@/components/ScrollProgress'
 
@@ -38,52 +38,13 @@ const loadAllResources = async (onProgress: (progress: number) => void) => {
   
   const resourcesToLoad: Promise<unknown>[] = []
   
-  // Список всех изображений на странице
+  // Ждём только первый экран; остальные секции грузятся сами по мере отрисовки
   const allImages = [
-    // Hero
     '/image/hero.webp',
     '/image/hero-mobile.webp',
-    // EchoOrigin
-    '/image/void.webp',
-    // VoidAstroCycle
-    '/image/ac1.webp',
-    '/image/ac2.webp',
-    '/image/ac3.webp',
-    '/image/ac4.webp',
-    '/image/pan1-mobile2.webp',
-    // ComicSection
-    '/image/comicsback.webp',
-    '/image/comi1.png',
-    '/image/comi2.png',
-    '/image/comi3.png',
-    '/image/comi4.png',
-    '/image/comi5.png',
-    '/image/comi6.png',
-    '/image/comiheader.webp',
-    '/image/leftcomi.webp',
-    '/image/rightcomi.webp',
-    // ProjectSection
-    '/image/vape.webp',
-    '/image/flowers.webp',
-    '/image/prerolls.webp',
-    // CardsSection
-    '/image/card1.png',
-    '/image/card2.png',
-    '/image/card3.png',
-    '/image/card4.png',
-    // MapSection
-    '/image/map.webp',
   ]
   
-  // Список всех видео
-  const allVideos = [
-    '/video/pan1.webm',
-    '/video/void.webm',
-    '/video/vape.webm',
-    '/video/flowers.webm',
-    '/video/prerolls.webm',
-    '/video/loading.webm',
-  ]
+  const allVideos: string[] = []
   
   let loadedCount = 0
   const totalCount = allImages.length + allVideos.length
@@ -158,7 +119,11 @@ const loadAllResources = async (onProgress: (progress: number) => void) => {
   })
   
   console.log('⏳ Ожидание загрузки всех ресурсов...')
-  await Promise.all(resourcesToLoad)
+  // Страховка: экран загрузки не держит дольше 4 секунд
+  await Promise.race([
+    Promise.all(resourcesToLoad),
+    new Promise((resolve) => setTimeout(resolve, 4000)),
+  ])
   console.log('🎉 ВСЕ РЕСУРСЫ ЗАГРУЖЕНЫ!')
   return true
 }
@@ -242,15 +207,6 @@ export default function Home() {
           ref={loadingContainerRef}
           className="fixed inset-0 z-[200] flex items-center justify-center bg-black overflow-hidden"
         >
-          <video
-            src="/video/loading.webm"
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-black/50" />
           
           <div className="relative z-10 flex flex-col items-center gap-10">
             <div className="font-mono text-sm md:text-base text-white/80 text-center min-h-[1.5em] tracking-wide">
@@ -308,6 +264,11 @@ export default function Home() {
             <VoidAstroCycle />
           </div>
 
+          {/* Пять Домов: вход на страницу Домов */}
+          <div id="houses" className="relative">
+            <HousesStrip />
+          </div>
+
           {/* World/Map Section - прямой переход от VoidAstroCycle */}
           <div id="world" className="relative">
             <MapSection />
@@ -323,10 +284,6 @@ export default function Home() {
             <ComicSection />
           </div>
 
-          {/* Products Section */}
-          <div id="products" className="relative">
-            <ProjectSection />
-          </div>
         </div>
 
         <Footer />

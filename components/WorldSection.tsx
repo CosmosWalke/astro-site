@@ -235,9 +235,7 @@ export function WorldSection() {
           >
             {/* КНОПКА EXPLORE MAP */}
             <a 
-              href="/galaxy-map-demo"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/warmap"
               className="block w-full"
             >
               <button className="w-full py-3 bg-gradient-to-r from-[#00d4ff]/10 to-[#ff006e]/10 border border-[#00d4ff] rounded-lg hover:shadow-[0_0_25px_rgba(0,212,255,0.4)] transition-all duration-300 group">

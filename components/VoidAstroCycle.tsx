@@ -168,9 +168,9 @@ export function VoidAstroCycle() {
               />
               <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/90 via-black/60 to-transparent" />
               <div className="relative z-10 p-6 flex flex-col items-center justify-end h-full pb-8">
-                <h3 className="text-2xl font-bold text-[#14f195] mb-3">PRODUCTION</h3>
+                <h3 className="text-2xl font-bold text-[#14f195] mb-3">REFINING</h3>
                 <p className="text-sm text-white max-w-[85%]">
-                  Scientists in Federation laboratories are infusing products with extracts containing Astro particles
+                  Scientists in Federation laboratories refine the crystals into pure Astro energy
                 </p>
               </div>
             </div>
@@ -180,7 +180,7 @@ export function VoidAstroCycle() {
           <div className="mt-12 text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#0a0a12]/80 backdrop-blur-sm rounded-full border border-[#1a1a2e]">
               <span className="text-xs font-mono text-[#00d4ff] whitespace-nowrap">
-                VOID → DETECTED → MINING → PRODUCTION
+                VOID → DETECTED → MINING → REFINING
               </span>
               <span className="text-[#00d4ff] text-sm">⟳</span>
             </div>
@@ -288,9 +288,9 @@ export function VoidAstroCycle() {
               />
               <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/90 via-black/60 to-transparent" />
               <div className="relative z-10 p-6 flex flex-col items-center justify-end h-full pb-8">
-                <h3 className="text-2xl font-bold text-[#14f195] mb-3">PRODUCTION</h3>
+                <h3 className="text-2xl font-bold text-[#14f195] mb-3">REFINING</h3>
                 <p className="text-sm text-white max-w-[90%]">
-                  Scientists in Federation laboratories are infusing products with extracts containing Astro particles
+                  Scientists in Federation laboratories refine the crystals into pure Astro energy
                 </p>
               </div>
             </div>
@@ -301,7 +301,7 @@ export function VoidAstroCycle() {
         <div className="mt-16 text-center">
           <div className="inline-flex items-center gap-4 px-6 py-3 bg-[#0a0a12]/80 backdrop-blur-sm rounded-full border border-[#1a1a2e]">
             <span className="text-sm font-mono text-[#00d4ff] whitespace-nowrap">
-              VOID → DETECTED → MINING → PRODUCTION
+              VOID → DETECTED → MINING → REFINING
             </span>
             <span className="text-[#00d4ff] animate-spin-slow text-base">⟳</span>
           </div>
